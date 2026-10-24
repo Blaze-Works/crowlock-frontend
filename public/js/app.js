@@ -631,7 +631,11 @@ import { registerKey } from './impl/messaging.js';
 			else this.navigateTo('/login', true);
 		}
 
-		async update() {
+		async update(retry = 0) {
+			if (retry == 5) {
+				Notice('Failed to fetch user data', 'error');
+				return;
+			}
 			try {
 				const response = await fetchWithTimeout('/api/user/fetch', {
 					method: 'GET',
@@ -656,7 +660,9 @@ import { registerKey } from './impl/messaging.js';
 					Notice('Timed out, failed to update user info', 'warn');
 					return;
 				}
-				Notice(await handleError(err), 'error');
+				Notice(`${await handleError(err)} ${retry} of 5`, 'error');
+				await wait(5000);
+				await this.update(++retry);
 			}
 		}
 

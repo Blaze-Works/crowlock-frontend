@@ -113,6 +113,13 @@ export default class Marketplace extends Screen {
         this.inner.removeChildren().removeClass('grid-cols-1').addClass('md:grid-cols-4 grid-cols-2');
         Array.from({ length: 12 }, _ => this.inner.append(this.skeletonLoader[0].cloneNode(true)));
 
+		if (!this.app.ready) {
+			await wait(1000);
+            this.reloadCount++;
+			this.reload();
+			return;
+		}
+
         try {
             const data = await fetchWithTimeout('/api/marketplace', {
                 method: 'POST',

@@ -129,6 +129,13 @@ export default class HomeScreen extends Screen {
 		this.app.display.container.find('[data-gradient-overlay]').attr({ 'data-gradient-overlay': 'off' });
 		this.container.removeChildren().append(this.balanceSkeleton, this.actionsSkeleton, this.assetsSkeleton, this.transactionsSkeleton);
 
+		if (!this.app.ready) {
+			await wait(1000);
+			this.reloadCount++;
+			this.reload();
+			return;
+		}
+
 		try {
 			const data = await fetchWithTimeout('/api/web3/wallet', {
 				method: 'POST',

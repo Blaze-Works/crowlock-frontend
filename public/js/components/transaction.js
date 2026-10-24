@@ -86,6 +86,13 @@ export default class Transaction extends Screen {
 		this.sel.removeChildren();
 		this.list.removeChildren();
 
+		if (!this.app.ready) {
+			await wait(1000);
+			this.reloadCount++;
+			this.reload();
+			return;
+		}
+
 		try {
 			const data = await fetchWithTimeout('/api/wallet/transactions', {
 				method: 'POST',

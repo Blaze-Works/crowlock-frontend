@@ -49,6 +49,13 @@ export default class Product extends Screen {
 
         this.app.display.addBtn.remove();
 
+		if (!this.app.ready) {
+			await wait(1000);
+            this.reloadCount++;
+			this.reload();
+			return;
+		}
+
         try {
             this.details = await fetchWithTimeout(`/api/marketplace/${this.pid}`, {
                 method: 'GET',

@@ -3,6 +3,18 @@ import Screen from './ui/Screen.js';
 import Profile from './ui/Profile.js';
 import { loadMessages } from '../impl/messaging.js';
 
+function textChunks(text) {
+	let q = [];
+	if (text.length >= 80) {
+		for (var i = 80;i <= text.length;i += 80) {
+			q.push(text.slice(i - 80, i))
+		}
+	} else {
+		q.push(text);
+	}
+	return q;
+}
+
 export default class Chat extends Screen {
 	constructor(app) {
 		super(app, 'Chat');
@@ -65,7 +77,7 @@ export default class Chat extends Screen {
 			], 'fs-mask flex min-h-0 w-full flex-grow flex-col overflow-y-auto')
 		];
 
-		this.chatScroller =  D('div', null, 'relative flex min-h-0 w-full flex-1 shrink');
+		this.chatScroller =  D('div', null, 'relative h-full w-full overflow-x-hidden overflow-y-auto pointer-coarse:overscroll-y-contain flex min-h-0 flex-1 shrink');
 
 		this.container.addClass('relative flex flex-col overflow-y-hidden');
 
@@ -95,14 +107,15 @@ export default class Chat extends Screen {
 		this.container.removeChildren().append(this.skeleton);
 
 		if (!this.app.ready) {
-			await wait(5000);
+			await wait(1000);
+			this.reloadCount++;
 			this.reload();
 			return;
 		}
 
 		try {
 			const res = await loadMessages(this.convId, { limit: 100 });
-			this.message = res.messages;
+			this.messages = res.messages;
 			this.participants = res.participants;
 			this.container.removeChildren();
 		} catch (err) {
@@ -119,7 +132,7 @@ export default class Chat extends Screen {
 	buildContent() {
 		this.header.removeChildren().append(
 			D('div', D('a', SVG.chevronLeft('h-5 w-5'), 'grid h-10 w-10 place-items-center cursor-pointer rounded-full bg-zinc-800').click(() => this.app.navigateTo('/activity')), 'w-10'),
-			D('div', `Chat with @${this.participants[0].username}`, 'my-auto text-gray-400 font-bold'), 
+			D('div', `Chat with @${Object.entries(this.participants).map(q => q[1])[0].username}`, 'my-auto text-gray-400 font-bold'), 
 			D('div', D('div', SVG.shieldCheck('h-4 w-4'), 'grid h-9 w-9 place-items-center rounded-full bg-green-600/15 text-gray-400'), 'w-10 flex justify-end')
 		);
 
@@ -127,15 +140,24 @@ export default class Chat extends Screen {
 		this.container.append(this.outer);
 
 		this.buildChatBox();
-		this.buildChats();
+		this.chatScroller.append(this.messages.map(m => this.buildChatBubble(m)));
 	}
 
-	buildChatBubble(chat, isSent) {
+	buildChatBubble(message) {
+		const isSender = message.senderId !== this.app.data.userdata.uid;
 
-	}
+		const copyBtn = D('button', SVG.copy('h-3 w-3'), 'relative inline-flex px-2 py-1 typestyle-control-sm rounded-full !p-0 h-7 w-7 shrink-0 group/toolbar-control')
+		const dateTime = D('span', message.sentAt, 'text-pretty whitespace-nowrap mx-2')
 
-	buildChats() {
-		const chat = 0;
+		const chunks = textChunks(message.plainText).map(t => D('p', t, 'ltr'));
+		const chunkHolder = D('div')
+		const main = D('div', [
+			isSender && Profile.small(this.app, this.participants[message.senderId]),
+			D('div', D('div', D('div', D('div', D(), 'text-pretty line-clamp-4 max-h-48'), 'flex flex-col gap-2'), 'x1pjcqnp bg-secondary-pulse [--surface-shadow-base:var(--bg-secondary)] [--surface-shadow-highlight:transparent] shadow-surface-xs [--shadow-surface-ring-spread:calc(var(--border-default)*2)] overflow-wrap-anywhere rounded-6 max-w-[75%] overflow-auto px-4 py-3 user-message-bubble flex flex-col gap-1.5 text-base leading-[1.6] whitespace-pre-wrap transition-colors md:leading-6 rounded-bl-1'), 'h-12 w-32 p-2 rounded-xl bg-zinc-800 animate-pulse')
+		], 'flex gap-3 justify-start mb-2');
+		const bottom = D('div', [copyBtn, dateTime], 'hover-feedback flex shrink-0 items-center transition-opacity group-focus-within/user-message:duration-0 group-hover/user-message:duration-0 md:opacity-0 md:group-focus-within/user-message:opacity-100 md:group-hover/user-message:opacity-100 md:has-data-popup-open:opacity-100');
+
+		return D('div', D('div', [main, bottom], `flex flex-col gap-3 ${isSender ? 'items-start' : 'items-end'} px-4`), `mx-auto w-full max-w-3xl flex flex-col rounded-3 py-2${message.unavaliable && ' opacity-70'}`, { 'data-message-id': message.messageId, 'data-message-type': isSender ? 'sender-message' : 'receiver-message' });
 	}
 
 	buildChatBox() {

@@ -76,6 +76,13 @@ export default class CreateDisputeModal {
 
 		this.content.removeChildren().append(this.skeleton);
 
+		if (!this.app.ready) {
+			await wait(1000);
+			this.reloadCount++;
+			this.reload();
+			return;
+		}
+
 		try {
 			this.context = await fetchWithTimeout(`/api/wallet/dispute/${this.txId}`, {
 				method: 'GET',

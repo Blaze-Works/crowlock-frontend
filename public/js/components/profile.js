@@ -96,6 +96,13 @@ export default class ProfileScreen extends Screen {
 		this.app.display.container.find('[data-gradient-overlay]').attr({ 'data-gradient-overlay': 'off' });
 		this.container.removeChildren().append(this.profileSkeleton, this.tokensSkeleton, this.achievementsSkeleton, this.tabsSkeleton);
 
+		if (!this.app.ready) {
+			await wait(1000);
+			this.reloadCount++;
+			this.reload();
+			return;
+		}
+
 		try {
 			const data = await fetchWithTimeout('/api/user/profile', {
 				method: 'POST',
