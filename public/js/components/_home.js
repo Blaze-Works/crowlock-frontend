@@ -114,7 +114,7 @@ export default class HomeFeed extends Screen {
 						D('p', 'Price', 'text-xs text-gray-500'),
 						D('div', [D('span', post.priceCrypto, 'text-violet-400'), D('span', `≈ $${post.priceFlat}`, 'text-sm text-gray-500')], 'flex items-baseline gap-2')
 					], 'flex-1'), Button([SVG.shoppingBag('w-4 h-4 mr-2'), 'Buy via Escrow'])
-				], 'flex items-center gap-4 p-3 bg-black/40 rounded-xl border border-violet-500/20'),
+				], 'flex items-center gap-4 p-3 bg-black/40 rounded-xl border border-border/20'),
 				D('div', [
 					D('div', [
 						D('button', [heartSVG, D('span', truncate(post.likes.length.toString()), 'text-sm')], 'flex items-center gap-2 text-gray-400 hover:text-violet-400 [&>svg]:hover:text-red-400 transition-colors').on('click', async function () {
@@ -142,7 +142,7 @@ export default class HomeFeed extends Screen {
 					D('div', [D('button', SVG.bookmark('w-5 h-5 text-gray-400'), 'text-gray-400 hover:text-violet-400 [&>svg]:hover:text-violet-400'), D('div', post.createdAt, 'text-xs text-gray-400')])
 				], 'flex items-center justify-between pt-2')
 			], 'p-4 space-y-3')
-		], 'bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-2xl overflow-hidden border border-violet-500/20 animate-fadeIn', { 'data-product': post.id }) : D('div', [
+		], 'bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-2xl overflow-hidden border border-border/20 animate-fadeIn', { 'data-product': post.id }) : D('div', [
 			Profile.post(this.app, post.user),
 			post.image && D('div', [ImageWithFallback({ src: post.image }), D('div', null, 'absolute inset-0 bg-gradient-to-t from-violet-900/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300')], 'relative w-full overflow-hidden'),
 			D('div', [
@@ -175,7 +175,7 @@ export default class HomeFeed extends Screen {
 					], 'flex items-center gap-6'), D('div', post.createdAt, 'text-xs text-gray-400')
 				], 'flex items-center justify-between pt-2')
 			], 'p-4 space-y-3')
-		], 'bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-2xl overflow-hidden border border-violet-500/20 animate-fadeIn', { 'data-post': post.id })
+		], 'bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-2xl overflow-hidden border border-border/20 animate-fadeIn', { 'data-post': post.id })
 	}
 
 	buildContent() {

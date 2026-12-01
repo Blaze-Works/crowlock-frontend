@@ -1,13 +1,19 @@
 {
 	"short_name":"Crowlock",
-	"name":"Crowlock - Where Trading Meets Connection",
-	"background_color":"#9234eb",
-	"theme_color":"#9234eb",
+	"name":"Crowlock - Trade with Confidence",
+	"description": "Securing Funds and Trading Goods.",
+	"background_color":"#0b0608",
+	"theme_color":"#0b0608",
 	"display":"standalone",
 	"orientation":"any",
-	"start_url":"https://crowlock.vercel.app/",
-	"scope":"https://crowlock.vercel.app/",
+	"start_url":"http://localhost:3000/",
+	"scope":"http://localhost:3000/",
 	"icons":[
-		{"src":"/icons/icon125.png","sizes":"125x125","type":"image/png"}
+		{"src":"/icons/icon8x8.png","sizes":"8x8","type":"image/png","purpose":"any"},
+		{"src":"/icons/icon32x32.png","sizes":"32x32","type":"image/png","purpose":"any"},
+		{"src":"/icons/icon128x128.png","sizes":"128x128","type":"image/png","purpose":"any"},
+		{"src":"/icons/icon160x160.png","sizes":"160x160","type":"image/png","purpose":"any"},
+		{"src":"/icons/icon512x512.png","sizes":"512x512","type":"image/pmg","purpose":"any"},
+		{"src":"/icons/icon512x512-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
 	]
 }

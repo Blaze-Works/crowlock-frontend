@@ -6,7 +6,7 @@ function statusColor(status) {
 		case 'Pending': return 'bg-yellow-400/20 text-yellow-400';
 		case 'Completed': return 'bg-green-400/20 text-green-400';
 		case 'Disputed': return 'bg-red-400/20 text-red-400';
-		default: return 'bg-gray-400/20 text-gray-400';
+		default: return 'bg-muted/20 text-gray-400';
 	}
 }
 
@@ -36,15 +36,15 @@ export default class Transaction extends Screen {
 
 		this.reloadCount = 0;
 
-		this.header.append(
+		this.header.prepend(D('div', [
 			D('h1', node ? 'Transaction Details' : 'My Transactions', 'text-2xl bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent'),
 			D('p', 'View pending and successful transactions', 'text-gray-400 text-sm mt-1')
-		);
+		], 'flex flex-col gap-1'));
 
 		this.selSkeleton = D('div');
 		this.listSkeleton = D('div',
 			Array.from({ length: 5 }).map(() => D('div', [
-				D('div', null, 'grid h-11 w-11 place-items-center rounded-xl bg-gray-600/20'),
+				D('div', null, 'grid h-11 w-11 place-items-center rounded-xl bg-muted-foreground/20'),
 				D('div', [
 					D('div', null, 'h-5 bg-gray-800 rounded'),
 					D('div', null, 'w-28 h-3 mt-[2px] bg-gray-800 rounded')
@@ -53,7 +53,7 @@ export default class Transaction extends Screen {
 					D('div', null, 'w-10 h-4 bg-gray-800 rounded'),
 					D('div', null, 'w-20 h-4 bg-gray-800 inline-flex items-center gap-1 rounded-full')
 				], 'flex flex-col items-end gap-1')
-			], 'flex items-start gap-3 p-4 bg-zinc-900 rounded-xl animate-pulse'))
+			], 'flex items-start gap-3 p-4 bg-background rounded-xl animate-pulse'))
 		, 'flex-1 outline-none space-y-3');
 
 		this.sel = D('div', null, 'mt-3 flex gap-2 overflow-x-ato pb-1 -mx-1 px-1');
@@ -95,8 +95,7 @@ export default class Transaction extends Screen {
 
 		try {
 			const data = await fetchWithTimeout('/api/wallet/transactions', {
-				method: 'POST',
-				body: '',
+				method: 'GET',
 				headers: await this.app.authHeaders()
 			});
 
@@ -128,7 +127,7 @@ export default class Transaction extends Screen {
 		this.btns = this.opt.map((b) => Button(b.label, 'zinc').click(b.fn));
 		this.sel.append(this.btns);
 		this.list.append(entries.length ? entries.map((tx, i) => D('a', [
-			D('div', SVG.wallet('h-5 w-5'), 'grid h-11 w-11 place-items-center rounded-xl bg-violet-600/20 text-violet-600'),
+			D('div', SVG.wallet('h-5 w-5'), 'grid h-11 w-11 place-items-center rounded-xl bg-primary/20 text-violet-600'),
 			D('div', [
 				D('p', tx[1].label, 'truncate text-sm font-semibold'),
 				D('p', `${tx[1].id} • ${tx[1].who}`, 'text-[11px] text-gray-600')
@@ -138,7 +137,7 @@ export default class Transaction extends Screen {
 				D('span', [SVG.clock('w-3 h-3'), tx[1].status], `inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusColor(tx[1].status)}`)
 			], 'flex flex-col items-end gap-1')
 
-		], 'flex items-center gap-3 rounded-2x1 bg-zinc-900 rounded-2xl border border-violet-500/20 p-4 animate-slideUp', { href: `/transaction/${tx[1].id}`, 'data-navigation': `/transaction/${tx[1].id}`, 'data-no-hyperlink': '', 'data-tx-status': tx[1].status }, `animation-delay: ${i * 50}ms`)
+		], 'flex items-center gap-3 rounded-2x1 bg-background rounded-2xl border border-border/20 p-4 animate-slideUp', { href: `/transaction/${tx[1].id}`, 'data-navigation': `/transaction/${tx[1].id}`, 'data-no-hyperlink': '', 'data-tx-status': tx[1].status }, `animation-delay: ${i * 50}ms`)
 		) : this.empty);
 		this.container.append(this.sel, this.list);
 		this.update();
@@ -171,7 +170,7 @@ export default class Transaction extends Screen {
 			this.container.removeChildren().append(this.selSkeleton, this.listsSkeleton);
 			try {
 				const data = await fetchWithTimeout(`/api/wallet/transactions/${txId}`, {
-					method: 'POST',
+					method: 'GET',
 					headers: await this.app.authHeaders()
 				});
 				this.loadedTx[txId] = data;
@@ -203,7 +202,7 @@ export default class Transaction extends Screen {
 
 		this.statusCircle = D('div', [
 			svgCircle(tx.timeline.filter(t => t.done).length / tx.timeline.length), 
-			D('div', D('div', [D('div', SVG.shieldCheck('h-5 w-5'), 'mx-auto grid h-10 w-10 place-items-center rounded-full bg-zinc-900 text-white shadow-glow'), D('p', 'Status', 'mt-1 text-[11px] font-medium uppersacse tracking-wider text-white'), D('p', lineBreak(tx.status, 1), 'text-[13px] font-bold text-gray-200')]), 'absolute inset-0 grid place-items-center text-center')
+			D('div', D('div', [D('div', SVG.shieldCheck('h-5 w-5'), 'mx-auto grid h-10 w-10 place-items-center rounded-full bg-background text-white shadow-glow'), D('p', 'Status', 'mt-1 text-[11px] font-medium uppersacse tracking-wider text-white'), D('p', lineBreak(tx.status, 1), 'text-[13px] font-bold text-gray-200')]), 'absolute inset-0 grid place-items-center text-center')
 		], 'relative mx-auto flex h-40 w-40 items-center justify-center');
 
 		this.txDetails = D('div', [
@@ -221,7 +220,7 @@ export default class Transaction extends Screen {
 					D('p', s.d, 'text-[11px] text-gray-500')
 				], 'flex-1')
 			], 'flex items-start gap-3', { key: s.t } )), 'space-y-3')
-		], 'mt-2 rounded-3xl border border-violet-700/30 bg-zinc-900 p-4');
+		], 'mt-2 rounded-3xl border border-violet-700/30 bg-background p-4');
 
 		this.btns = D('div', [
 			Button([SVG.check('mr-2 h-4 w-4'), tx.released ? ' Payment Relased' : ' Release Payment'], 'violet', { disabled: tx.released }).addClass('col-span-2 h-14 rounded-2xl').click(() => {

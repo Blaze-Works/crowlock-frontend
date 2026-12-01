@@ -28,10 +28,10 @@ export default class RegisterForm {
 
 		this.header = D('div', [
 			D('h1', lineBreak('Create an account, join the community', 3), 'text-4xl font-bold bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent', null, 'line-height: 3rem')
-		], 'mb-6');
+		], 'mt-8 mb-6');
 
 		const labelCls = 'flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 text-gray-300';
-		const inputCls = 'dark:bg-input/30 flex h-9 w-full min-w-0 border-b px-4 py-1 text-base transition-[background-color,color,box-shadow] outline-none disabled:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus:bg-zinc-900 hover:bg-zinc-900/30 border-violet-500/20 hover:border-violet-500/40 focus:border-violet-500/50 text-white focus:rounded-xl bg-transparent';
+		const inputCls = 'dark:bg-input/30 flex h-9 w-full min-w-0 border-b px-4 py-1 text-base transition-[background-color,color,box-shadow] outline-none disabled:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus:bg-background hover:bg-background/30 border-border/20 hover:border-border/40 focus:border-border/50 text-white focus:rounded-xl bg-transparent';
 		const btnCls = 'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3 w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white rounded-xl';
 
 		this.options = D('div', [
@@ -44,7 +44,7 @@ export default class RegisterForm {
 		this.capital = D('p', 'A uppercase letter', 'px-1 py-4 font-l data-[state=invalid]:text-red-600 data-[state=valid]:text-green-600', { 'data-state': 'invalid' });
 		this.number = D('p', 'A number', 'px-1 py-4 font-l data-[state=invalid]:text-red-600 data-[state=valid]:text-green-600', { 'data-state': 'invalid' });
 		this.length = D('p', 'Minimum 8 Charaters', 'px-1 py-4 font-l data-[state=invalid]:text-red-600 data-[state=valid]:text-green-600', { 'data-state': 'invalid' });
-		this.message = D('div', [D('h4', 'Password must contain the following:'), this.letter, this.capital, this.number, this.length], 'absolute top-0 z-90 bg-zinc-900 border border-violet-500/60 p-8 rounded-3 z-6 shadow-[0px_0px_5px_0px_rgba(0,0,0,0)]');
+		this.message = D('div', [D('h4', 'Password must contain the following:'), this.letter, this.capital, this.number, this.length], 'absolute top-0 z-90 bg-background border border-border/60 p-8 rounded-3 z-6 shadow-[0px_0px_5px_0px_rgba(0,0,0,0)]');
 
 		this.firstnameInput = D('input', null, inputCls, { id: 'firstname', type: 'text', placeholder: 'Enter your Firstname', name: 'firstname', 'data-slot': 'input' });
 		this.lastnameInput = D('input', null, inputCls, { id: 'lastname', type: 'text', placeholder: 'Enter your Lastname', name: 'firstname', 'data-slot': 'input' });
@@ -66,13 +66,13 @@ export default class RegisterForm {
 		this.resendEmail = D('button', 'Didn\'t receive an email, resend it!', 'text-sm text-gray-400 underline underline-offset-2 bg-transparent border-0 p-0').click(() => this.sendEmail());
 		this.resendCountdown = D('span', null, 'text-sm text-gray-400');
 
-		this.prevBtn = D('button', 'Back', btnCls, { 'data-slot': 'button' }).removeClass('bg-gradient-to-r', 'from-violet-600', 'to-purple-600').addClass('bg-gray-600');
+		this.prevBtn = D('button', 'Back', btnCls, { 'data-slot': 'button' }).removeClass('bg-gradient-to-r', 'from-violet-600', 'to-purple-600').addClass('bg-muted-foreground');
 		this.nextBtn = D('button', 'Next', btnCls, { 'data-slot': 'button' });
 		this.submitBtn = D('button', 'Register', btnCls, { 'data-slot': 'button' });
 
-		this.links = D('div', [D('button', ['Have an account? ', D('a', 'Login', 'underline underline-offset-2', { href: '/login', 'data-no-hyperlink': '' }).click(async () => { this.left.addClass('animate-toRight'); this.container.addClass('lg:animate-toDown animate-toLeft'); await wait(200); this.app.navigateTo('/login'); })], 'text-sm text-gray-400 bg-transparent border-0 p-0', { type: 'button' })], 'flex justify-between items-center mt-3');
+		this.links = D('div', [D('button', ['Have an account? ', D('a', 'Login', 'underline underline-offset-2', { href: '/login', 'data-no-hyperlink': '' }).click(async () => { this.left.addClass('animate-to-right'); this.container.addClass('lg:animate-to-down animate-to-left'); await wait(200); this.app.navigateTo('/login'); })], 'text-sm text-gray-400 bg-transparent border-0 p-0', { type: 'button' })], 'flex justify-between items-center mt-3');
 		
-		this.footer = D('div', D('p', ['By creating an account, you agree to our ', D('a', 'Terms of Service', 'text-[#8b5cf6] text-none', { href: '/terms', 'data-navigation': '/terms' }), ' and ', D('a', 'Privacy Policy', 'text-[#8b5cf6] text-none', { href: '/privacy-policy', 'data-navigation': '/privacy-policy' })], 'text-sm text-center text-gray-600'), 'flex flex-col gap-3')
+		this.footer = D('div', D('p', ['By creating an account, you agree to our ', D('a', 'Terms of Service', 'text-[#8b5cf6] text-none', { href: '/terms', 'data-navigation': '/terms' }), ' and ', D('a', 'Privacy Policy', 'text-[#8b5cf6] text-none', { href: '/privacy-policy', 'data-navigation': '/privacy-policy' })], 'text-sm text-center text-muted'), 'flex flex-col gap-3')
 
 		this.wizard = [
 			D('div', [
@@ -106,20 +106,25 @@ export default class RegisterForm {
 			'avatar': D('div')
 		};
 
-		this.dot = Array.from({ length: 4 }, () => D('div', null, 'w-2 h-2 bg-gray-400 rounded-full'));
+		this.dot = Array.from({ length: 4 }, () => D('div', null, 'w-2 h-2 bg-muted rounded-full'));
 		this.dots = D('div', this.dot, 'flex justify-center items-center gap-3');
 		this.btns = D('div', null, 'flex items-center justify-around gap-4');
 
 		this.formBox = D('div', [this.errorBox, D('div', this.wizard), this.btns, this.dots, this.links, this.footer], 'space-y-4');
 
-		this.left = D('div', [
+		this.left = D('aside', [
+			D('a', [
+				D('img', null, 'size-8', { alt: '', loading: 'true', src: '/icons/logo.svg', }),
+				D('span', 'Crowlock', 'gradient-primary bg-clip-text text-xl')
+			], 'relative inline-flex w-fit items-center gap-2 cursor-pointer', { 'data-navigation': '/', href: '/', 'data-no-hyperlink': '' }),
 			D('div', [
-				D('h1', lineBreak('Create an account to start your Crowlock journey', 4), 'text-4xl text-white mb-6'),
-				D('p', lineBreak('__subtext__', 6), 'text-sm text-gray-400')
-			]).css('direction: rtl')
-		], 'lg:flex hidden items-center justify-center flex-grow h-full animate-slideLeft');
+				D('h1', lineBreak('Create an account to start your Crowlock journey', 4), 'text-5xl text-white mb-6').css('direction: rtl'),
+				D('p', 'Buyers makes a purchase. Crowlocks verifies each transaction, securly holds the funds until the goods are delivered.', 'max-w-[480px] mb-12 ml-auto text-xl text-gray-400 tracking-tight'),
+				D('p', ['Questions?', D('a', 'support@crowlock.app', 'font-medium text-white/75 hover:text-white transition-color', { href: 'mailto:support@crowlock.app' })], 'flex gap-2 mt-12 border-t border-border/15 pt-6 text-[13px] text-muted')
+			], 'relative')
+		], 'lg:flex lg:self-start lg:flex lg:sticky lg:top-0 xl:p-16 hidden justify-between flex-col flex-grow p-12 h-screen animate-slide-left');
 
-		this.container = D('div', [this.header, this.options, this.divider, this.formBox], 'flex flex-col flex-shrink lg:w-[40%] lg:max-w-[560px] lg:px-12 w-full justify-center items-center lg:[&>div]:w-full lg:[&>div]:p-0 md:[&>div]:w-[640px] [&>div]:min-w-[300px] [&>div]:max-w-[640px] [&>div]:px-6 [&>div]:w-full shadow-lg duration-200 bg-zinc-900/50 lg:border-l border-0 border-violet-500/30 backdrop-blur-3xl text-white lg:animate-slideUp animate-slideRight');
+		this.container = D('div', [D('a', [D('img', null, 'size-8', { alt: '', loading: 'lazy', src: '/icons/logo.svg' }), D('span', 'Crowlock', 'gradient-primary bg-clip-text text-xl')], 'lg:hidden relative inline-flex w-fit items-center gap-2 cursor-pointer', { href: '/' }), this.header, this.options, this.divider, this.formBox], 'flex flex-col flex-shrink lg:w-[40%] lg:max-w-[560px] lg:px-12 w-full justify-center items-center lg:[&>div]:w-full lg:[&>div]:p-0 md:[&>div]:w-[640px] [&>div]:min-w-[300px] [&>div]:max-w-[640px] [&>div]:px-6 [&>div]:w-full shadow-lg duration-200 bg-background/50 lg:border-l border-0 border-border/30 backdrop-blur-3xl text-white lg:animate-slide-up animate-slide-right');
 
 		this.wrapper = D('div', [this.left, this.container], 'flex size-full');
 
@@ -217,15 +222,15 @@ export default class RegisterForm {
 		const inputs = this.wizard[this.currentTab].find('input:not([data-slot=select], [data-slot=select] *, .hidden)');
 		inputs.each((i, input) => {
 			if (input.value === '') {
-				EQuery(input).addClass('bg-red-600/60');
+				EQuery(input).addClass('!bg-destructive/40');
 				valid = false;
 			} else {
-				EQuery(input).removeClass('bg-red-600/60');
+				EQuery(input).removeClass('!bg-destructive/40');
 				valid = true;
 			}
 		});
 
-		if (valid) this.dot[this.currentTab].removeClass('bg-gray-400').addClass('bg-green-600');
+		if (valid) this.dot[this.currentTab].removeClass('bg-muted').addClass('bg-green-600');
 		return valid;
 	}
 

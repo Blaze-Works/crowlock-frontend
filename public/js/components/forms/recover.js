@@ -19,7 +19,7 @@ export default class ResetForm {
 		], 'mb-6 animate-slideDown');
 
 		const labelCls = 'flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 text-gray-300';
-		const inputCls = 'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 flex h-9 w-full min-w-0 border px-3 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive pl-10 bg-zinc-900 border-violet-500/20 focus:border-violet-500/50 text-white rounded-xl';
+		const inputCls = 'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 flex h-9 w-full min-w-0 border px-3 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive pl-10 bg-background border-border/20 focus:border-border/50 text-white rounded-xl';
 
 		this.emailInput = D('input', null, inputCls, { id: 'email', type: 'email', placeholder: 'johndoe@example.com', name: 'email', 'data-slot': 'input' });
 
@@ -31,7 +31,7 @@ export default class ResetForm {
 
 		this.formBox = D('div', [this.errorBox, D('div', [D('label', 'Email', labelCls, { for: 'email'} ), this.emailInput], 'space-y-2'), this.submitBtn, this.links], 'space-y-6');
 
-		this.wrapper = D('div', [this.header, this.formBox], 'grid w-full gap-3 rounded-lg border p-6 shadow-lg duration-200 bg-zinc-900 border-violet-500/30 text-white animate-slideUp');
+		this.wrapper = D('div', [this.header, this.formBox], 'grid w-full gap-3 rounded-lg border p-6 shadow-lg duration-200 bg-background border-border/30 text-white animate-slideUp');
 
 		this.submitBtn.click(() => this.submit());
 

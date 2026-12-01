@@ -23,14 +23,16 @@ export default class Product extends Screen {
         this.pid = node;
         this.reloadCount = 0;
 
+		this.header.prepend(D('div', D('a', SVG.chevronLeft('h-5 w-5'), 'grid h-10 w-10 place-items-center cursor-pointer rounded-full bg-card').click(() => window.history.back()), 'w-10')).addClass('h-16');
+
         this.skeletonLoader = D('div', [
-            D('div', null, 'aspect-square animate-pulse rounded-xl bg-zinc-800'),
-            D('div', [D('div', null, 'h-6 w-3/4 animate-pulse rounded bg-zinc-800'), D('div', null, 'mt-4 h-5 w-1/3 animate-pulse rounded bg-zinc-800'), D('div', null, 'mt-4 h-20 animate-pulse rounded bg-zinc-800')], 'space-y-2')
+            D('div', null, 'aspect-square animate-pulse rounded-xl bg-card'),
+            D('div', [D('div', null, 'h-6 w-3/4 animate-pulse rounded bg-card'), D('div', null, 'mt-4 h-5 w-1/3 animate-pulse rounded bg-card'), D('div', null, 'mt-4 h-20 animate-pulse rounded bg-card')], 'space-y-2')
         ], 'grid gap-6 md:grid-cols-2');
 
         this.failed = this.createEmptyState('Failed to load product details', 'Hmm.. that\'s not supposed to happen. Have another go?', 'activity', Button([SVG.reload('size-4'), 'Try again']).click(() => this.reload()));
 
-        this.app.display.mainContent.append(this.header.addClass('h-16'), this.container);
+        this.app.display.mainContent.append(this.header, this.container);
         this.reload();
     }
 
@@ -92,8 +94,8 @@ export default class Product extends Screen {
         this.saved = this.readSaved().includes(product.id);
 
         this.mainImage = product.imagePath
-            ? D('div', ImageWithFallback({ src: product.imagePath, alt: product.name }), 'aspect-square w-full rounded-xl overflow-hidden bg-zinc-900 [&_img]:h-full [&_img]:w-full [&_img]:object-contain')
-            : D('div', [SVG.imgPlaceholder('h-16 w-16 text-gray-600'), D('span', 'No product photos', 'text-xs text-gray-500')], 'grid aspect-square place-items-center rounded-xl bg-zinc-900');
+            ? D('div', ImageWithFallback({ src: product.imagePath, alt: product.name }), 'aspect-square w-full rounded-xl overflow-hidden bg-background [&_img]:h-full [&_img]:w-full [&_img]:object-contain')
+            : D('div', [SVG.imgPlaceholder('h-16 w-16 text-gray-600'), D('span', 'No product photos', 'text-xs text-gray-500')], 'grid aspect-square place-items-center rounded-xl bg-background');
         this.gallery = D('div', null, 'grid grid-cols-5 gap-2');
         this.renderGallery();
 
@@ -105,7 +107,7 @@ export default class Product extends Screen {
         this.stockLine = D('p', this.stockLabel(), 'text-xs font-medium');
         this.variantSelect = this.buildVariantSelect();
         this.price.text(money(this.selectedVariant?.price || product.salePrice || product.priceFlat));
-        this.quantityInput = Input({ class: 'h-10 w-20 rounded-lg border border-violet-500/20 bg-zinc-900 px-2 text-center text-sm text-white', type: 'number', min: '1', max: String(Math.max(1, inventory)), value: '1', 'aria-label': 'Quantity' });
+        this.quantityInput = Input({ class: 'h-10 w-20 rounded-lg border border-border/20 bg-background px-2 text-center text-sm text-white', type: 'number', min: '1', max: String(Math.max(1, inventory)), value: '1', 'aria-label': 'Quantity' });
 
         this.quantityInput.on('change', () => {
             this.quantity = Math.max(1, Math.min(Number(this.quantityInput.val()) || 1, Math.max(1, this.availableStock())));
@@ -151,7 +153,7 @@ export default class Product extends Screen {
         this.container.removeChildren().append(
             D('nav', [D('button', 'Marketplace', 'text-xs text-gray-500 hover:text-white').click(() => this.app.navigateTo('/market')), SVG.chevronRight('h-3 w-3 text-gray-600'), D('span', product.category || 'Product', 'text-xs text-gray-400')], 'mb-4 flex items-center gap-2'),
             D('div', [
-                D('section', [this.inventory == 0 && D('div', 'OUT OF STOCK', 'absolute top-5 left-5 bg-zinc-800 text-white font-bold p-4'), this.mainImage, this.gallery], 'relative min-w-0 space-y-2'),
+                D('section', [this.inventory == 0 && D('div', 'OUT OF STOCK', 'absolute top-5 left-5 bg-card text-white font-bold p-4'), this.mainImage, this.gallery], 'relative min-w-0 space-y-2'),
                 D('section', [
                     D('div', [D('div', [D('span', product.brand || product.category || 'Marketplace', 'text-[10px] font-semibold uppercase text-emerald-300'), title, ratingLink], 'min-w-0 space-y-2'), D('div', [this.saveButton, this.shareButton], 'flex shrink-0 gap-2')], 'flex items-start justify-between gap-3'),
                     badges,
@@ -197,7 +199,7 @@ export default class Product extends Screen {
             const parts = [variant.color, variant.size].filter(value => value && !['Default', 'Standard', 'One size'].includes(value));
             const label = parts.join(' / ') || variant.name || `Option ${index + 1}`;
             return D('option', `${label}${Number(variant.stock) <= 0 ? ' · Sold out' : ''}`, null, { value: index, disabled: Number(variant.stock) <= 0 });
-        }), 'h-10 w-full rounded-lg border border-violet-500/20 bg-zinc-900 px-3 text-sm text-gray-200');
+        }), 'h-10 w-full rounded-lg border border-border/20 bg-background px-3 text-sm text-gray-200');
         this.variantSelectElement.on('change', () => {
             this.selectedVariant = this.variants[Number(this.variantSelectElement.val())];
             this.price.text(money(this.selectedVariant.price || this.details.salePrice || this.details.priceFlat));
@@ -247,7 +249,7 @@ export default class Product extends Screen {
 
     buildReviews(reviews, rating, ratingCount) {
         if (!reviews.length) return D('p', 'No buyer reviews for this product yet.', 'mt-4 text-sm text-gray-500');
-        return D('div', [D('p', rating ? `${rating.toFixed(1)} average from ${ratingCount} review${ratingCount === 1 ? '' : 's'}` : `${reviews.length} buyer review${reviews.length === 1 ? '' : 's'}`, 'mt-2 text-xs text-gray-400'), ...reviews.slice(0, 6).map(review => D('article', [D('div', [D('span', review.user?.username ? `@${review.user.username}` : 'Buyer', 'text-xs font-medium text-gray-200'), D('span', `${Number(review.rating) || 0} / 5`, 'text-[10px] text-amber-300')], 'flex items-center justify-between'), D('p', review.comment || review.content || 'No written comment.', 'mt-2 text-xs leading-relaxed text-gray-400'), review.date && D('p', review.date, 'mt-2 text-[10px] text-gray-600')], 'mt-3 rounded-lg border border-white/5 bg-zinc-900/50 p-3'))], '');
+        return D('div', [D('p', rating ? `${rating.toFixed(1)} average from ${ratingCount} review${ratingCount === 1 ? '' : 's'}` : `${reviews.length} buyer review${reviews.length === 1 ? '' : 's'}`, 'mt-2 text-xs text-gray-400'), ...reviews.slice(0, 6).map(review => D('article', [D('div', [D('span', review.user?.username ? `@${review.user.username}` : 'Buyer', 'text-xs font-medium text-gray-200'), D('span', `${Number(review.rating) || 0} / 5`, 'text-[10px] text-amber-300')], 'flex items-center justify-between'), D('p', review.comment || review.content || 'No written comment.', 'mt-2 text-xs leading-relaxed text-gray-400'), review.date && D('p', review.date, 'mt-2 text-[10px] text-gray-600')], 'mt-3 rounded-lg border border-white/5 bg-background/50 p-3'))], '');
     }
 
     readSaved() {
@@ -323,7 +325,7 @@ export default class Product extends Screen {
 
             const related = (data.products || []).filter(item => item.id !== this.details.id).slice(0, 4);
             if (!related.length) { this.related.remove(); return; }
-            target.append(related.map(item => D('a', [D('div', ImageWithFallback({ src: item.images?.[0] || '', alt: item.name }), 'aspect-square overflow-hidden rounded-t-lg bg-zinc-900'), D('div', [D('p', item.name, 'line-clamp-2 text-xs font-medium text-gray-200'), D('p', money(item.salePrice || item.priceFlat), 'mt-1 text-xs font-semibold text-emerald-300')], 'p-2')], 'overflow-hidden rounded-lg border border-white/5 bg-zinc-950 hover:border-emerald-300/30', { href: `/product/${item.id}`, 'data-navigation': `/product/${item.id}` })));
+            target.append(related.map(item => D('a', [D('div', ImageWithFallback({ src: item.images?.[0] || '', alt: item.name }), 'aspect-square overflow-hidden rounded-t-lg bg-background'), D('div', [D('p', item.name, 'line-clamp-2 text-xs font-medium text-gray-200'), D('p', money(item.salePrice || item.priceFlat), 'mt-1 text-xs font-semibold text-emerald-300')], 'p-2')], 'overflow-hidden rounded-lg border border-white/5 bg-zinc-950 hover:border-emerald-300/30', { href: `/product/${item.id}`, 'data-navigation': `/product/${item.id}` })));
         } catch (_) {
             this.related.remove();
         }

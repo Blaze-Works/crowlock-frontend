@@ -2,9 +2,9 @@
  * Custom select dropdown component.
  */
 
-import { D, SVG } from '../../utils.js';
+import { D, SVG, Input } from '../../utils.js';
 
-const inputCls = 'flex-grow h-9 min-w-0 border-none py-1 text-base outline-none md:text-sm bg-zinc-900 border-violet-500/20 focus:border-violet-500/50 text-white rounded-xl';
+const inputCls = 'flex-grow h-9 min-w-0 border-none py-1 text-base outline-none md:text-sm bg-background border-border/20 focus:border-border/50 text-white rounded-xl';
 
 
 export default class Select {
@@ -17,9 +17,9 @@ export default class Select {
 	constructor(data) {
 		let _this = this;
 		this.data = data;
-		this.input = D('input', null, `flex-1 ${inputCls}`, null, 'width: calc(100% - 16px)');
-		this.search = D('div', [this.input, SVG.search('w-5 h-5 text-gray-500')], 'relative inline-flex items-center justify-between gap-2 whitespace-nowrap text-sm font-medium transition-all h-9 px-4 py-2 w-full bg-zinc-900 text-white rounded-t-xl border border-violet-500/60 border-b-0 hidden', { 'data-slot': 'select-input' });
-		this.select = D('select', this.data.select.map((i, n) => D('option', String(i), null, { value: n, 'data-slot': 'select-option' })), 'hidden');
+		this.input = Input().addClass('flex-1').css('width: calc(100% - 16px'); // D('input', null, `flex-1 ${inputCls}`, null, 'width: calc(100% - 16px)');
+		this.search = D('div', [this.input, SVG.search('w-5 h-5 text-muted-foreground')], 'relative inline-flex items-center justify-between gap-2 whitespace-nowrap text-sm font-medium transition-all h-9 px-4 py-2 w-full bg-background text-teritary rounded-t-xl border border-border/60 border-b-0 !hidden', { 'data-slot': 'select-input' });
+		this.select = D('select', this.data.select.map((i, n) => D('option', String(i), null, { value: n, 'data-slot': 'select-option' })), '!hidden');
 		this.panel = D('div', [this.select, this.search], 'relative user-select-none mb-1', { 'data-slot': 'select' }, 'margin: 10px 0;padding: 7px');
 		this.elt = D('div', this.panel, null, { 'data-slot': 'select-outer' });
 		this.elt[0].select = this;
@@ -51,26 +51,26 @@ export default class Select {
 	 */
 	editSelect() {
 		const _this = this;
-		this.a = D('div', SVG.chevronDown('w-5 h-5'), `relative relative inline-flex items-center justify-between gap-2 whitespace-nowrap text-sm font-medium transition-all h-9 px-4 py-2 w-full bg-zinc-900 text-white rounded-xl border border-violet-500/60`, { 'data-slot': 'select-selected' });
-		this.b = D('div', null, 'absolute top-[43px] bg-zinc-700 overflow-hidden rounded-b-xl border border-violet-500/60 border-t-0 z-50 data-[visible=hidden]:hidden', { 'data-slot': 'select-item', 'data-visible': 'hidden' });
+		this.a = D('div', SVG.chevronDown('w-5 h-5'), `relative relative inline-flex items-center justify-between gap-2 whitespace-nowrap text-sm font-medium transition-all h-9 px-4 py-2 w-full bg-background text-white rounded-xl border border-border/60`, { 'data-slot': 'select-selected' });
+		this.b = D('div', null, 'absolute top-[43px] bg-card overflow-hidden rounded-b-xl border border-border/60 border-t-0 z-50 !data-[visible=hidden]:hidden', { 'data-slot': 'select-item', 'data-visible': 'hidden' });
 
 		this.a.prepend(this.data.select[0]);
 		this.input.val(this.data.select[0]);
-		this.b.append(this.data.select.map(s => D('div', s, 'inline-flex items-center whitespace-nowrap text-sm font-medium h-9 px-4 py-2 w-full bg-zinc-800 text-white hover:bg-zinc-900/70 hover:cursor-pointer data-[slot=same-as-selected]:bg-zinc-900')));
+		this.b.append(this.data.select.map(s => D('div', s, 'inline-flex items-center whitespace-nowrap text-sm font-medium h-9 px-4 py-2 w-full bg-card text-white hover:bg-background/70 hover:cursor-pointer data-[slot=same-as-selected]:bg-background')));
 		this.b[0].firstChild.setAttribute('data-slot', 'same-as-selected');
 		this.panel.append(this.a, this.b);
 
 		this.a.click(function (event) {
 			event.stopPropagation();
 			_this.closeAllSelect();
-			_this.search.removeClass('hidden');
+			_this.search.removeClass('!hidden');
 			_this.input.val('');
 			_this.input[0].focus();
 			this.nextSibling.toggleAttribute('data-visible');
 			this.toggleAttribute('data-select-arror');
 			this.nextSibling.scrollTop = 0;
 			_this.b.css(`width: ${EQuery(this).width()}px`);
-			_this.a.addClass('hidden');
+			_this.a.addClass('!hidden');
 			const d = _this.panel.find('[data-slot=select-item]>div');
 			d.click(function (i) {
 				_this.input.val(this.innerText);
@@ -139,8 +139,8 @@ export default class Select {
 	}
 
 	close() {
-		this.a.removeClass('hidden');
-		this.b.addClass('hidden');
+		this.a.removeClass('!hidden');
+		this.b.addClass('!hidden');
 	}
 
 	/**
@@ -166,8 +166,8 @@ export default class Select {
 			}
 		});
 
-		y.removeClass('hidden');
-		EQuery('[data-slot=select-input]').addClass('hidden');
+		y.removeClass('!hidden');
+		EQuery('[data-slot=select-input]').addClass('!hidden');
 		EQuery('[data-slot=select-item]>div').show();
 	}
 }

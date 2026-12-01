@@ -2,8 +2,16 @@ self.importScripts('exponea-sw.js');
 'use strict';
 
 (() => {
-	const CACHE_NAME = 'crowlock-pwa-cache-v1';
+	// https://web.dev/offline-fallback-page
+	// Incrementing OFFLINE_VERSION will kick off the install event and force
+	// previously cached resources to be updated from the network.
+	// This variable is intentionally decleared and unused;
+	const OFFLINE_VERSION = 2;
+	const OFFLINE_URL = '/offline.html';
+
+	const CACHE_NAME = 'crowlock-pwa-cache-v3';
 	const PENDING_REQUEST_TIMEOUT_MS = 3e4;
+
 	let assetUrlMap = /* @__PURE__ */ new Map();
 	let pendingRequests = /* @__PURE__ */ new Map();
 	let assetMapInitialized = false;
@@ -108,7 +116,13 @@ self.importScripts('exponea-sw.js');
 		self.clients.claim();
 	});
 
-	self.addEventListener('install', function () {
+	self.addEventListener('install', (event) =>  {
+		event.waitUntil(
+			(async function() {
+				const cache = await caches.open(CACHE_NAME);
+				await cache.add(new Request(OFFLINE_URL, { cache: 'reload' }));
+			})()
+		);
 		self.skipWaiting();
 	});
 
@@ -123,6 +137,26 @@ self.importScripts('exponea-sw.js');
 
 	self.addEventListener('fetch', (event) => {
 		const { request } = event;
+
+		if (request.mode === 'navigate') {
+			event.respondWith(
+				(async function () {
+					try {
+						const preloadRespomse = await event.preloadResponse;
+						if (preloadResponse) return preloadResponse;
+
+						const networkResponse = await fetch(event.request);
+						return networkResponse;
+					} catch (error) {
+						const cache = await caches.open(CACHE_NAME);
+						const cachedResponse = await cache.match(OFFLINE_URL);
+						return cachedResponse;
+					}
+				})()
+			);
+			return;
+		}
+
 		if (!shouldInterceptRequest(request, self.location.origin)) return;
 		const url = new URL(request.url);
 		const pathname = resolveAssetPathname(url);
@@ -136,5 +170,17 @@ self.importScripts('exponea-sw.js');
 			event.respondWith(waitForAsset(pathname, request));
 			return;
 		}
+	});
+
+	self.addEventListener('notificationclick', (event) => {
+		event.notification.close();
+		event.waitUntil(
+			self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+				for (const client of clients) {
+					if ('focus' in client) return client.focus();
+				}		
+				if (self.clients.openWindow) return self.clients.openWindow('/');
+			})
+		);
 	});
 });

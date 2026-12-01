@@ -1,4 +1,3 @@
-
 import Modal from './ui/Modal.js';
 import { D, SVG, mimeType, fileMatchesAccept, toBlob, Button, ImageWithFallback, wait, Notice, fetchWithTimeout, handleError, uploadFile } from '../utils.js';
 
@@ -45,8 +44,8 @@ export default class CreateDisputeModal {
 		const _this = this;
 
 		this.choice = D('div', this.reasons.map(r => D('button', [D('span', r, 'font-medium'), D('div', SVG.check('h-3 w-3'))], null, { key: r }).click(() => { this.selected = this.reasons.indexOf(r);this.update() })), 'mt-2 space-y-2');
-		this.upload = D('div', this.types.map(({i, l, a}) => D('button', [i('h-5 w-5'), D('span', l, 'text-[10px] font-semibold text-gray-200')], 'flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border border-violet-400 border-dashed bg-zinc-900/40 text-violet-400', { key: l }).click(() => { this.app.display.filePicker.attr({ accept: a })[0].click();this.accept = a; })), 'mt-2 grid grid-cols-4 gap-2');
-		this.textarea = D('textarea', null, 'placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full border px-3 py-2 text-base transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-black/40 border-violet-500/20 focus:border-violet-500/50 text-white rounded-xl resize-none', { id: 'post-caption', placeholder: 'Describe what happened in details...', rows: 3, 'data-slot': 'textarea' });
+		this.upload = D('div', this.types.map(({i, l, a}) => D('button', [i('h-5 w-5'), D('span', l, 'text-[10px] font-semibold text-gray-200')], 'flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border border-violet-400 border-dashed bg-background/40 text-violet-400', { key: l }).click(() => { this.app.display.filePicker.attr({ accept: a })[0].click();this.accept = a; })), 'mt-2 grid grid-cols-4 gap-2');
+		this.textarea = D('textarea', null, 'placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full border px-3 py-2 text-base transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-black/40 border-border/20 focus:border-border/50 text-white rounded-xl resize-none', { id: 'post-caption', placeholder: 'Describe what happened in details...', rows: 3, 'data-slot': 'textarea' });
 		this.dropper = D('div', null, 'mt-3 flex flex-warp gap-2');
 		this.sendBtn = Button([SVG.upload('h-4 w-4'), 'Submit Dispute']).addClass('w-full').attr({ 'data-slot': 'button' }).click(() => this.submit());
 
@@ -106,8 +105,8 @@ export default class CreateDisputeModal {
 	update() {
 		this.choice.find('button').each((i, b) => {
 			const active = i === this.selected;
-			EQuery(b).attr({ class: `flex w-full items-center justify-between rounded-2xl border p-3 text-left text-[13px] transition ${active ? 'border-violet-600 bg-violet-800/20 text-gray-300' : 'border-gray-400/40 bg-zinc-800/20 text-gray-400'}` })
-				.find('div').attr({ class: `grid h-5 w-5 place-items-center rounded-full border-2 ${active ? 'border-violet-600 bg-violet-600 text-white' : 'border-gray-400'}` })
+			EQuery(b).attr({ class: `flex w-full items-center justify-between rounded-2xl border p-3 text-left text-[13px] transition ${active ? 'border-violet-600 bg-violet-800/20 text-gray-300' : 'border-gray-400/40 bg-card/20 text-gray-400'}` })
+				.find('div').attr({ class: `grid h-5 w-5 place-items-center rounded-full border-2 ${active ? 'border-violet-600 bg-primary text-white' : 'border-gray-400'}` })
 				.removeChildren().append(active ? SVG.check('h-3 w-3') : null);
 		});
 
@@ -117,7 +116,7 @@ export default class CreateDisputeModal {
 			SVG[a.kind == 'video' ? 'video' : 'file']('h-4 w-4 text-violet-400'),
 			D('span', a.name, 'max-w-[7rem] truncate text-[11px] font-medium text-gray-400'),
 			D('button', SVG.close('w-4 h-4'), 'ring-offset-background focus:ring-ring rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0', { type: 'button' }).click(() => { this.evidence = this.evidence.filter((_, idx) => idx !== i); this.update() })
-		], 'relative flex items-center gap-2 rounded-xl border border-gray-400/40 bg-zinc-800/20 h-10 px-2.5 py-2', { key: i })));
+		], 'relative flex items-center gap-2 rounded-xl border border-gray-400/40 bg-card/20 h-10 px-2.5 py-2', { key: i })));
 		this.textarea.before(this.dropper);
 	}
 
@@ -148,7 +147,7 @@ export default class CreateDisputeModal {
 		this.textarea.before(this.dropper.append(D('div', [
 			SVG.loader('text-gray-400 animate-spin z-10'),
 			D('span', `${filename}.${ext}`, 'max-w-[7rem] truncate text-[11px] font-medium text-gray-400')
-		], 'relative flex items-center gap-2 rounded-xl border border-gray-400/40 bg-zinc-800/20 h-10 px-2.5 py-2')));
+		], 'relative flex items-center gap-2 rounded-xl border border-gray-400/40 bg-card/20 h-10 px-2.5 py-2')));
 
 		this.sendBtn.addClass('opacity-50 pointer-events-none').removeChildren().append(D('div', SVG.loader('animate-spin'), 'inline-flex items-center justify-center shrink-0 [&;_svg]:h-[20px] [&;_svg]:w-[20px] text-foreground-lighter'), 'Uploading...');
 
@@ -160,6 +159,7 @@ export default class CreateDisputeModal {
 			Notice(await handleError(e));
 		} finally {
 			this.update();
+			this.app.display.filePicker.removeAttr('accept');
 			this.sendBtn.removeClass('opacity-50', 'pointer-events-none').text('Submit Dispute');
 		}
 	}

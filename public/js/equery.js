@@ -2018,15 +2018,15 @@
 
 			_this.polyline = function (points, fill = '#000', attr) {
 				let _polyline = _this.svgElement('polyline');
-				_polyline.attr({ 'points': points, fill: fill });
+				_polyline.attr({ points, fill });
 				_polyline.attr(attr);
 				_this.append(_polyline);
 				return _this;
 			}
 
-			_this.line = function (x1, x2, y1, y2, fill = '#000', attr) {
+			_this.line = function (x1, x2, y1, y2, stroke = '#000', attr) {
 				let _line = _this.svgElement('line');
-				_line.attr({ x1: x1, y1: y1, x2: x2, y2: y2, fill: fill })
+				_line.attr({ x1, y1, x2, y2, stroke })
 				_line.attr(attr);
 				_this.append(_line);
 				return _this;
@@ -2034,15 +2034,15 @@
 
 			_this.path = function (path, fill = '#000', attr) {
 				let _path = _this.svgElement('path');
-				_path.attr({ 'd': path, fill: fill });
+				_path.attr({ 'd': path, fill });
 				_path.attr(attr);
 				_this.append(_path);
 				return _this;
 			};
 
-			_this.rect = function (x, y, w, h, fill = '#000', attr) {
+			_this.rect = function (x, y, width, height, fill = '#000', attr) {
 				let _rect = _this.svgElement('rect');
-				_rect.attr({ x: x, y: y, width: w, height: h, fill: fill });
+				_rect.attr({ x, y, width, height, fill });
 				_rect.attr(attr);
 				_this.append(_rect);
 				return _this;
@@ -2050,7 +2050,7 @@
 
 			_this.circle = function (cx, cy, r, fill = '#000', attr) {
 				let _circle = _this.svgElement('circle');
-				_circle.attr({ cx: cx, cy: cy, r: r, fill: fill });
+				_circle.attr({ cx, cy, r, fill });
 				_circle.attr(attr);
 				_this.append(_circle);
 				return _this;
@@ -2588,7 +2588,7 @@
 
 		if (arr != null) {
 			if (isArrayLike(Object(arr))) {
-				q.merge(ret, typeof arr === 'string' ? [arr] : arr);
+				q.merge(ret, typeof arr === 'string' ? [arr] : arr.every(i => i instanceof q) ? arr.map(i => i[0]) : arr);
 			} else {
 				push.call(ret, arr);
 			}

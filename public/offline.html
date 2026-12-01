@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9234eb">
+  <title>Crowlock is offline</title>
+  <style>
+    :root { color-scheme: dark; font-family: Poppins, system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;background: #0b0809; color: #d1d5dc; padding: 24px; }
+    main { width: min(420px, 100%); text-align: center; padding: 40px 28px;border: 1px solid #5651d6; border-radius: 24px; background: #1b1718;box-shadow: 0 20px 50px rgba(77, 23, 154, .25); }
+    .icon { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 50%;display: grid; place-items: center; background: #ede9fe; color: #7c3aed;font-size: 36px; }
+    h1 { margin: 0 0 10px; font-size: 26px; }
+    p { margin: 0 0 24px; color: #64748b; line-height: 1.6; }
+    button { width: 100%; border: 0; border-radius: 12px; padding: 14px 18px;background: #7c3aed; color: #fff; font: inherit; font-weight: 700;cursor: pointer; }
+    button:active { transform: translateY(1px); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">↯</div>
+    <h1>You’re offline</h1>
+    <p>Crowlock needs an internet connection. Switch to a network that is online, then try again.</p>
+    <button id="retry" type="button">Try again</button>
+  </main>
+  <script>
+    const retry = () => location.reload();
+    document.getElementById('retry').addEventListener('click', retry);
+    window.addEventListener('online', retry);
+  </script>
+</body>
+</html>

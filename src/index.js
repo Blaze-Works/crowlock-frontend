@@ -23,7 +23,7 @@ function createApp() {
 		contentSecurityPolicy: {
 			directives: {
 				'img-src': ['*', 'blob:', 'data:'],
-				'script-src': ['\'self\'', 'https://esm.run', 'https://cdn.jsdelivr.net', 'https://accounts.google.com/gsi/client', 'https://accounts.google.com'],
+				'script-src': ['\'self\'', '\'unsafe-inline\'', 'https://cdn.tailwindcss.com', 'https://accounts.google.com/gsi/client', 'https://accounts.google.com'],
 				'connect-src': ['\'self\'', 'https://accounts.google.com/gsi/', '*'],
 				'frame-src': ['\'self\'', 'https://accounts.google.com/gsi/', 'https://verify.walletconnect.org'],
 				'default-src': ['\'self\'', 'https://crowlock.onrender.com/'],

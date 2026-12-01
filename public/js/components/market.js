@@ -20,8 +20,8 @@ export default class Marketplace extends Screen {
         this.initSearch = extractQuery().search;
         this.reloadCount = 0;
         const labelCls = 'flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 text-gray-300';
-        this.searchInput = D('input', null, 'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 flex h-9 w-full min-w-0 border px-3 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive pl-10 bg-zinc-900 border-violet-500/20 focus:border-violet-500/50 text-white rounded-xl', { placeholder: 'Search products...', 'data-slot': 'input' });
-        this.filterBtn = Button(SVG.slider('w-4 h-4'), false).addClass('text-foreground hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 size-9 border-violet-500/20 hover:border-violet-500/50 bg-zinc-900 rounded-xl aria-invalid:border-destructive border');
+        this.searchInput = D('input', null, 'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input flex h-9 w-full min-w-0 border px-3 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive pl-10 bg-background border-border/20 focus:border-border/50 text-white rounded-xl', { placeholder: 'Search products...', 'data-slot': 'input' });
+        this.filterBtn = Button(SVG.slider('w-4 h-4'), false).addClass('text-foreground hover:bg-accent hover:text-accent-foreground dark:bg-background/30 dark:border-input dark:hover:bg-background size-9 border-border/20 hover:border-border/50 bg-background rounded-xl aria-invalid:border-destructive border');
         this.initSearch && this.searchInput.val(this.initSearch);
 
         this.categoryBtn = new Select({ name: 'category', select: ['All', 'Electronics', 'Fashion', 'Accessories', 'Home & Living', 'Collectibles', 'Other'] });
@@ -37,11 +37,11 @@ export default class Marketplace extends Screen {
             D('div', [D('p', 'Price Range', labelCls), this.priceRangeBtn.elt.addClass('pointer-events-none')]),
             D('div', [D('p', 'Crypto Type', labelCls), this.cryptoTypeBtn.elt.addClass('pointer-events-none')]),
             D('div', [D('p', 'Location', labelCls), this.locationBtn.elt.addClass('pointer-events-none')]),
-            Button([SVG.search('w-4 h-4'), 'Search']).click(() => this.reload(true)).addClass('w-full col-span-full bg-violet-600 hover:bg-violet-700 text-white rounded-xl')
-        ], 'grid md:grid-cols-4 grid-cols-1 gap-3 p-4 bg-zinc-900/50 border border-violet-500/20 rounded-xl animate-open')
+            Button([SVG.search('w-4 h-4'), 'Search']).click(() => this.reload(true)).addClass('w-full col-span-full bg-primary hover:bg-accent text-white rounded-xl')
+        ], 'grid md:grid-cols-4 grid-cols-1 gap-3 p-4 bg-background/50 border border-border/20 rounded-xl animate-open')
         this.displayType = D('div', [
             D('p', '0 products found', 'text-sm text-gray-500'),
-            D('div', [this.gridBtn, this.listBtn], 'flex gap-1 bg-zinc-900 rounded-lg p-1 border border-violet-500/20')
+            D('div', [this.gridBtn, this.listBtn], 'flex gap-1 bg-background rounded-lg p-1 border border-border/20')
         ], 'flex items-center justify-between');
 
         this.inputFilter = D('div', [
@@ -50,10 +50,10 @@ export default class Marketplace extends Screen {
             ], 'flex gap-2'), this.displayType
         ], 'mb-6 space-y-3 animate-fadeIn');
 
-        this.header.append(
+        this.header.prepend(D('div', [
             D('h1', 'Marketplace', 'text-2xl bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent'),
             D('p', 'Browse and discover unique items', 'text-gray-400 text-sm mt-1')
-        );
+        ], 'flex flex-col gap-1'));
         this.inner = D('div', null, 'grid md:grid-cols-4 grid-cols-2 gap-4');
         this.container.append(this.inner);
 
@@ -160,7 +160,7 @@ export default class Marketplace extends Screen {
                     D('p',`${product.brand} - ${product.category}`, 'flex-1 mt-1 truncate text-[11px] text-gray-400'),
                     D('p', [D('span', money(product.salePrice || product.priceFlat)), product.salePrice && D('span', money(product.priceFlat), 'ml-1 line-through text-[10px] text-gray-500')], 'flex-1 mt-2 text-sm font-semibold text-purple-300'), a
                 ], 'p-3 flex flex-col flex-1 gap-2')
-            ], 'relative flex flex-col', { href: `/product/${product.id}`, 'data-navigation': `/product/${product.id}`, 'data-no-hyperlink': '' }), 'overflow-hidden rounded-xl border border-violet-500/20 bg-zinc-950 animate-fadeIn', { 'data-slot': 'item-preview', 'data-product': product.id });
+            ], 'relative flex flex-col', { href: `/product/${product.id}`, 'data-navigation': `/product/${product.id}`, 'data-no-hyperlink': '' }), 'overflow-hidden rounded-xl border border-border/20 bg-zinc-950 animate-fadeIn', { 'data-slot': 'item-preview', 'data-product': product.id });
         });
         this.displayType.find('p').text(`${this.products.length} product${this.products.length > 1 ? 's' : ''} found`);
         this.inner.removeChildren().append(products);
@@ -180,15 +180,15 @@ export default class Marketplace extends Screen {
             this.inner.find('div[data-slot=item-preview]').removeClass('flex', 'gap-4', 'max-h-40').find('.aspect-square').addClass('rounded-t-xl').removeClass('max-w-40', 'rounded-l-xl');
             this.inner.find('div[data-slot=item-preview]>div.flex').removeClass('py-2', 'pr-2').addClass('px-2 pb-2');
             this.inner.find('a').removeClass('flex-row').addClass('flex-col');
-            this.gridBtn.addClass('bg-violet-600 text-white').removeClass('text-gray-400');
-            this.listBtn.removeClass('bg-violet-600', 'text-white').addClass('text-gray-400');
+            this.gridBtn.addClass('bg-primary text-white').removeClass('text-gray-400');
+            this.listBtn.removeClass('bg-primary', 'text-white').addClass('text-gray-400');
         } else {
             this.inner.addClass('list space-y-2').removeClass('grid', 'md:grid-cols-4', 'grid-cols-2');
             this.inner.find('div[data-slot=item-preview]').addClass('flex gap-4 max-h-40').find('.aspect-square').addClass('max-w-40 rounded-l-xl').removeClass('rounded-t-xl');
             this.inner.find('div[data-slot=item-preview]>div.flex').addClass('py-2 pr-2').removeClass('px-2', 'pb-2');
             this.inner.find('a').addClass('flex-row').removeClass('flex-col');
-            this.listBtn.addClass('bg-violet-600 text-white').removeClass('text-gray-400');
-            this.gridBtn.removeClass('bg-violet-600', 'text-white').addClass('text-gray-400');
+            this.listBtn.addClass('bg-primary text-white').removeClass('text-gray-400');
+            this.gridBtn.removeClass('bg-primary', 'text-white').addClass('text-gray-400');
         }
     }
 }

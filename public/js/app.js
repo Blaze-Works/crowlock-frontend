@@ -1,11 +1,12 @@
 import { D, Storage, SVG, fetchWithTimeout, ImageWithFallback, log, wait, fromMeta, dataURLtoFile, mimeType, toBlob, handleError, renderError, extractQuery, Notice, Toast, Button } from './utils.js';
 import { registerKey } from './impl/messaging.js';
+import Dropdown from './components/ui/Dropdown.js';
 
 (function (window) {
 	const document = window.document;
 
 	if (document == undefined) {
-		throw new Error('A document is required to run');
+		throw new Error('A document is required');
 	}
 
 	const userAgent = navigator.userAgent;
@@ -19,56 +20,6 @@ import { registerKey } from './impl/messaging.js';
 
 	const mobile = ios || android || /webOS|BlackBerry|Opera Mini|Opera Mobi|IEMobile/i.test(userAgent);
 	const mac = ios || /Mac/.test(platform);
-
-	tailwind.config = {
-		darkMode: 'class',
-		theme: {
-			extend: {
-				transitionTimingFunction: {
-					'spring-snappy': 'linear(0, 0.402, 0.733, 0.958, 1.08, 1.124, 1.112, 1.072, 1.028, 0.996, 0.978, 0.973, 0.978, 0.987, 0.996, 1, 1)',
-				},
-				keyframes: {
-					fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
-					fadeOut: { '0%': { opacity: 1 }, '100%': { opacity: 0 } },
-					fadeUp: { '0%': { opacity: 0, transform: 'translateY(20px)' }, '100%': { opacity: 1, transform: 'none' } },
-					orbPulse: { '0%, 100%': { transform: 'scale(1)', opacity: .3 }, '50%': { transform: 'scale(1.25)', opacity: .5 } },
-					rotateY: { '0%': { transform: 'rotateY(0deg)' }, '100%': { transform: 'rotateY(360deg)' } },
-					glowPulse: { '0%, 100%': { opacity: .5, transform: 'scale(1)' }, '50%': { opacity: .8, transform: 'scale(1.2)' } },
-					rotateIn: { 'from': { scale: 0, transform: 'rotate(-180deg)' } },
-					floatUp: { '0%, 100%': { transform: 'translateY(0)', opacity: .3 }, '50%': { transform: 'translateY(-10px)', opacity: 1 } },
-					enter: { 'from': { opacity: 0, transform: 'translate3d(0, 0, 0) scale(0.95) rotate(0)' } },
-					exit: { 'to': { opacity: 0, transform: 'translate3d(0, 0, 0) scale(0.95) rotate(0)' } },
-					open: { 'from': { opacity: 0, height: 0 }, 'to': { opacity: 1, height: 'auto' } },
-					close: { 'from': { opacity: 1, height: 'auto' }, 'to': { opacity: 0, height: 0 } },
-					toLeft: { 'to': { opacity: 0, transform: 'translate(-20px)' } },
-					toRight: { 'to': { opacity: 0, transform: 'translate(20px)' } },
-					toDown: { 'to': { opacity: 0, transform: 'translateY(20px)' } },
-					toUp: { 'to': { opacity: 0, transform: 'translateY(-20px)' } },
-					slideLeft: { 'from': { opacity: 0, transform: 'translate(20px)' } },
-					slideRight: { 'from': { opacity: 0, transform: 'translate(-20px)' } },
-					slideDown: { 'from': { opacity: 0, transform: 'translateY(-20px)' } },
-					slideUp: { 'from': { opacity: 0, transform: 'translateY(20px)' } }
-				},
-				animation: {
-					in: 'enter .15s ease',
-					out: 'exit .15s ease',
-					open: 'open .4s ease',
-					close: 'close .4s ease',
-					fadeIn: 'fadeIn .4s ease',
-					fadeOut: 'fadeOut .4s ease',
-					rotateIn: 'rotateIn .8s linear(0, 0.0008 0.4%, 0.0073 1.19%, 0.0278 2.38%, 0.0719, 0.131 5.55%, 0.2583 8.32%, 0.6392 15.85%, 0.7609 18.62%, 0.8503, 0.9245, 0.9837, 1.0285 28.13%, 1.0644 30.9%, 1.078 32.49%, 1.0889, 1.094, 1.0945 38.43%, 1.0903 40.81%, 1.0808 43.58%, 1.036 53.09%, 1.0183 57.45%, 1.0061 61.41%, 0.9973 65.77%, 0.9924 70.53%, 0.991 76.07%, 0.9996 99.85%)',
-					toLeft: 'toLeft .4s ease',
-					toRight: 'toRight .4s ease',
-					toDown: 'toDown .4s ease',
-					toUp: 'toUp .4s ease',
-					slideLeft: 'slideLeft .4s ease',
-					slideRight: 'slideRight .4s ease',
-					slideDown: 'slideDown .4s ease',
-					slideUp: 'slideUp .4s ease'
-				}
-			}
-		}
-	};
 
 	function addEventListeners(app) {
 		const display = app.display;
@@ -152,24 +103,24 @@ import { registerKey } from './impl/messaging.js';
 					], 'flex items-center gap-3 mt-10')
 				], 'flex flex-col items-center relative text-center overflow-hidden')
 			], 'fixed top-[40%] left-0 right-0 z-50 flex justify-center translate-y-[-50%] gap-4 duration-200 text-gray-400 min-width-[60vw]');
-			d.mainContent = D('div', null, 'relative mx-auto flex flex-col min-h-screen px-4 pt-6 pb-4', { 'data-slot': 'main' });
-			d.addBtn = D('button', [D('div', null, 'absolute inset-0 bg-gradient-to-br from-violet-600 to-purple-600 rounded-full animate-ping opacity-20'), SVG.add('w-6 h-6 text-white relative z-10')], 'fixed bottom-28 right-10 z-20 w-14 h-14 bg-gradient-to-br from-violet-600 to-purple-600 rounded-full shadow-2xl shadow-violet-500/50 flex items-center justify-center group', { tabindex: 0 }, 'transform: none');
-			d.loginBtn = D('button', 'Login', 'whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3 hover:from-violet-700 hover:to-purple-700 text-white rounded-xl', { 'data-slot': 'button', 'data-navigation': '/login' });
-			d.registerBtn = D('button', 'Register', 'whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white rounded-xl', { 'data-slot': 'button', 'data-navigation': '/register' });
-			d.activityBtn = D('button', [SVG.bell('h-4.5 w-4.5'), D('span', null, 'absolute right-2 top-2 h-2 w-2 rounded-full bg-[#F59E0B]')], 'relative grid h-10 w-10 place-items-center rounded-full bg-transparent hover:text-white text-gray-400 [&_span]:data-[has-unread=false]:hidden', { 'data-has-unread': 'false' });
+			d.mainContent = D('div', null, 'relative mx-auto flex flex-col min-h-screen pt-6 pb-4', { 'data-slot': 'main' });
+			d.addBtn = D('button', [D('div', null, 'absolute inset-0 gradient-primary rounded-full animate-ping opacity-20'), SVG.add('w-6 h-6 text-white relative z-10')], 'fixed bottom-28 right-10 z-20 w-14 h-14 gradient-primary rounded-full shadow-2xl shadow-violet-500/50 flex items-center justify-center group', { tabindex: 0}, 'transform: none');
+			d.loginBtn = D('a', 'Login', 'whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3 hover:from-violet-700 hover:to-purple-700 text-white rounded-xl', { 'data-slot': 'button', href: '/login', 'data-no-hyperlink': '', 'data-navigation': '/login' });
+			d.registerBtn = D('a', 'Register', 'whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white rounded-xl', { 'data-slot': 'button', href: '/register', 'data-no-hyperlink': '', 'data-navigation': '/register' });
+			d.activityBtn = D('button', [SVG.bell(''), D('span', null, 'absolute right-2 top-2 h-2 w-2 rounded-full bg-destructive-foreground')], 'relative grid size-10 place-items-center rounded-full bg-transparent hover:text-white text-gray-400 [&_span]:data-[has-unread=false]:hidden', { 'data-has-unread': 'false' });
 			d.profileBtn = D('button', SVG.profile('absolute h-8 w-8 transition-colors text-gray-400'), 'relative grid h-10 w-10 place-items-center rounded-full bg-transparent')
 			d.nodePos = [
 				D('div', null, 'fixed inset-0 bg-gradient-to-br from-violet-950/30 via-black to-black pointer-events-none'),
-				D('div', null, 'fixed top-0 right-0 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl pointer-events-none'),
-				D('div', null, 'fixed bottom-0 left-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none'),
-				D('div', null, 'fixed top-6 right-6 flex items-center gap-4 z-20')
+				D('div', null, 'fixed top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none'),
+				D('div', null, 'fixed bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none'),
+				D('div', null, 'fixed top-6 right-6 z-30 flex items-center gap-4 z-20')
 			];
 			d.overlay = D('div', null, 'fixed top-0 left-0 min-h-screen w-full bg-black/40 z-20 overflow-hidden', { 'data-slot': 'overlay' });
 			d.filePicker = D('input').attr({ type: 'file', multiple: '', hidden: '' });
 			d.container = D('div', [
-				D('div', [...d.nodePos, D('div', d.mainContent, 'relative data-[has-form]:h-screen min-h-screen transition-all font-["DM_Sans",sans-serif] before:content-[\'\'] data-[gradient-overlay=off]:before:opacity-0 data-[gradient-overlay=linear]:before:opacity-1 data-[gradient-overlay=radial]:before:opacity-1 before:transition-[opacity] before:duration-500 before:absolute before:inset-0 data-[gradient-overlay=linear]:before:bg-[linear-gradient(180deg,_rgba(26,26,46,0)_0%,_rgba(26,26,46,0.8)_20%,_rgba(26,26,46,1)_100%)] data-[gradient-overlay=radial]:before:blur-3xl data-[gradient-overlay=radial]:before:bg-[radial-gradient(circle_at_50%_0%,_rgba(140,120,242,.8)_0%,_rgba(50,46,107,1)_23%,_rgba(29,27,63,.8),_51%,_rgba(26,26,46,0)_69%,_rgba(18,17,40,1)_97%)]', { 'data-gradient-overlay': 'off' })], 'min-h-screen bg-black text-white relative')
+				D('div', [...d.nodePos, D('div', d.mainContent, 'relative data-[has-form]:h-screen min-h-screen transition-all font-["DM_Sans",sans-serif] before:content-[\'\'] data-[gradient-overlay=off]:before:opacity-0 data-[gradient-overlay=linear]:before:opacity-1 data-[gradient-overlay=radial]:before:opacity-1 before:transition-[opacity] before:duration-500 before:absolute before:inset-0 data-[gradient-overlay=linear]:before:bg-[linear-gradient(180deg,_rgba(26,26,46,0)_0%,_rgba(26,26,46,0.8)_20%,_rgba(26,26,46,1)_100%)] data-[gradient-overlay=radial]:before:blur-3xl data-[gradient-overlay=radial]:before:bg-[radial-gradient(circle_at_50%_0%,_rgba(140,120,242,.8)_0%,_rgba(50,46,107,1)_23%,_rgba(29,27,63,.8),_51%,_rgba(26,26,46,0)_69%,_rgba(18,17,40,1)_97%)]', { 'data-gradient-overlay': 'off' })], 'min-h-screen bg-background-accent text-teritary relative')
 			], 'node-0_7_container');
-			d.wrapper = D('div', d.filePicker, 'tailwind min-h-screen min-w-screen bg-black text-white select-none');
+			d.wrapper = D('div', d.filePicker, 'tailwind min-h-screen min-w-screen bg-background-accent text-white select-none');
 			d.toastContainer = D('div', null, 'fixed top-0 left-0 right-0 max-h-32 overflow-auto z-50');
 		}
 	}
@@ -183,8 +134,8 @@ import { registerKey } from './impl/messaging.js';
 
 			this.wrapper = D('div', [
 				D('div', null, 'absolute inset-0 bg-gradient-to-br from-violet-950 via-purple-950 to-black animate-[fadeIn_1s_ease-out]'),
-				D('div', null, 'absolute top-1/4 left-1/4 w-64 h-64 bg-violet-600/30 rounded-full blur-3xl animate-[orbPulse_3s_ease-in-out_infinite]'),
-				D('div', null, 'absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-600/30 rounded-full blur-3xl animate-[orbPulse_3s_ease-in-out_infinite_.5s]'),
+				D('div', null, 'absolute top-1/4 left-1/4 w-64 h-64 bg-primary/30 rounded-full blur-3xl animate-[orbPulse_3s_ease-in-out_infinite]'),
+				D('div', null, 'absolute bottom-1/4 right-1/4 w-64 h-64 bg-secondary/30 rounded-full blur-3xl animate-[orbPulse_3s_ease-in-out_infinite_.5s]'),
 
 				D('div', [
 					D('div', [
@@ -193,14 +144,14 @@ import { registerKey } from './impl/messaging.js';
 								D('div', null, 'absolute inset-0 bg-violet-500 rounded-full blur-xl animate-[glowPulse_2s_linear_infinite]')
 							], 'absolute inset-0 flex items-center justify-center'), this.l.domElement
 						], 'w-24 h-24 relative animate-[rotateY_2s_ease-in-out_.5s_forwards]')
-					], 'relative animate-rotateIn'),
+					], 'relative animate-rotate-in'),
 
 					D('div', [
 						D('h1', 'CROWLOCK', 'text-4xl tracking-wider bg-gradient-to-r from-violet-400 via-purple-400 to-violet-400 bg-clip-text text-transparent'),
 						D('p', 'Where Trading Meets Connection.', 'text-sm text-gray-400 mt-2 tracking-wide animate-[fadeIn_0.8s_ease-out_1.5s_forwards] opacity-0')
 					], 'mt-8 text-center animate-[fadeUp_1s_ease-out_1s_forwards] opacity-0'),
 
-					D('div', Array.from({ length: 3 }).map((_, i) => D('div', null, `w-2 h-2 bg-violet-400 rounded-full animate-[floatUp_1s_ease-in-out_infinite_.${i * 2}s]`)), 'mt-12 flex gap-1 animate-[fadeIn_0.5s_ease-out_2s_forwards] opacity-0')
+					D('div', Array.from({ length: 3 }).map((_, i) => D('div', null, `w-2 h-2 bg-primary-foreground rounded-full animate-[floatUp_1s_ease-in-out_infinite_.${i * 2}s]`)), 'mt-12 flex gap-1 animate-[fadeIn_0.5s_ease-out_2s_forwards] opacity-0')
 				], 'relative z-10 flex flex-col items-center')
 			], 'h-screen w-screen bg-black flex items-center justify-center fixed top-0 left-0 z-50 overflow-hidden');
 		}
@@ -396,7 +347,7 @@ import { registerKey } from './impl/messaging.js';
 
 	class App {
 		constructor(mount) {
-			this.VERSION = '1.0.0';
+			this.VERSION = '0.4.2';
 			this.VERSION_NUMBER = 0;
 			this._historyIndex = 0;
 			this.currentSegment = 'home';
@@ -434,9 +385,11 @@ import { registerKey } from './impl/messaging.js';
 				register: this.register,
 				recover: this.recover
 			};
+
 			addEventListeners(this);
 			// this.web3Impl.init();
-
+			//
+			this.isStandalone = window.matchMedia('(display-mode: standalone)').matches;
 		}
 
 		setScreen(screen, node) {
@@ -454,7 +407,7 @@ import { registerKey } from './impl/messaging.js';
 			this.currentScreen === this.prevScreen && node == this.prevNode && !this.currentScreen.isForm && screen.reload(true);
 			this.prevNode = node;
 			this.navigation.setActive(this.currentSegment);
-			this.display.mainContent.addClass('flex-col px-4 pt-6 pb-4').removeClass('h-screen');
+			this.display.mainContent.addClass('flex-col pt-6 pb-4').removeClass('h-screen');
 			this.display.container.find('[data-gradient-overlay]').removeClass('overflow-hidden').attr({ 'data-gradient-overlay': 'off' }).removeAttr('data-has-form');
 			if (this.currentScreen.isForm) {
 				this.display.mainContent.addClass('h-full').removeClass('flex-col', 'px-4', 'pt-6', 'pb-4', 'min-h-full');
@@ -463,11 +416,11 @@ import { registerKey } from './impl/messaging.js';
 				this.display.nodePos[3].remove();
 				this.display.addBtn.remove();
 			} else if (this.data && this.data.userdata) {
-				this.display.container.prepend(this.display.addBtn);
-				this.display.nodePos[3].removeClass('px-4', 'py-2').removeChildren().append(this.display.activityBtn, this.display.profileBtn);
+				this.data.sellerMode && this.display.container.prepend(this.display.addBtn);
+				this.currentScreen.headerRight.append(this.display.activityBtn, this.display.profileBtn);
 			} else {
 				this.display.addBtn.remove();
-				this.display.nodePos[3].addClass('px-4 py-2').append(this.display.loginBtn, this.display.registerBtn);
+				this.currentScreen.headerRight.append(this.display.loginBtn, this.display.registerBtn);
 			}
 			this.currentScreen.init(node);
 			document.title = this.currentScreen.title || 'Crowlock';
@@ -514,7 +467,7 @@ import { registerKey } from './impl/messaging.js';
 				new Modal(this.app, {
 					header: 'Unsupported File type',
 					content: { text: 'Upload an image file' },
-					btns: { 'Okay': (Modal) => Modal.close() }
+					btns: { 'Okay': modal => modal.close() }
 				});
 				return;
 			}
@@ -525,7 +478,7 @@ import { registerKey } from './impl/messaging.js';
 				new Modal(this.app, {
 					header: 'Image too large',
 					content: { text: 'Upload an image up to 10MB' },
-					btns: { 'Okay': (Modal) => Modal.close() }
+					btns: { 'Okay': modal => modal.close() }
 				});
 				return;
 			}
@@ -613,8 +566,9 @@ import { registerKey } from './impl/messaging.js';
 					return;
 				}
 			}
-			this.display.nodePos[3].removeClass('px-4', 'py-2').removeChildren().append(this.display.activityBtn, this.display.profileBtn);
-			this.display.container.prepend(this.display.addBtn);
+			this.display.activityBtn.click(() => { this.navigateTo('/activity');this.activity.activeTab = 0 });
+			// this.currentScreen.headerRight.append(this.display.activityBtn, this.display.profileBtn);
+			this.data.sellerMode && this.display.container.prepend(this.display.addBtn);
 		}
 
 		async reload(toRoot) {
@@ -646,7 +600,15 @@ import { registerKey } from './impl/messaging.js';
 				this.storage.set(this.data);
 
 				this.display.profileBtn.append(D('div', ImageWithFallback({ src: response.user.avatar, alt: response.user.username }), 'h-full w-full rounded-full overflow-hidden z-10'));
-				this.display.activityBtn.attr({ 'data-has-unread': String(response.user.hasUnread) })
+				this.display.activityBtn.attr({ 'data-has-unread': String(response.user.hasUnread) });
+
+				this.display.profileBtn.click(ev => {
+					new Dropdown(this, [
+						{ 'Signed in as': `@${this.data.userdata.username }` },
+						{ 'Account Profile': ['settings', () => this.navigeTo('/profile')] },
+						{ 'Sign Out': ['log', () => this.logout(true)] }
+					], ev)	
+				});
 
 				await registerKey(this.data.userdata.uid, this);
 				this.ready = true;
@@ -697,7 +659,7 @@ import { registerKey } from './impl/messaging.js';
 	 * Initializes the application when the document is ready.
 	 */
 	EQuery(async function () {
-		const mount = EQuery('#container');
+		const mount = EQuery('#root');
 		const app = window.app = new App(mount);
 		const d = app.display;
 		log(`Crowlock v${app.VERSION}`);

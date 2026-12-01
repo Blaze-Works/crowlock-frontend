@@ -25,11 +25,11 @@ function getNotificationColor(type) {
 		case 'delivery':
 			return 'bg-blue-600/20 text-blue-400';
 		case 'escrow':
-			return 'bg-violet-600/20 text-violet-400';
+			return 'bg-primary/20 text-violet-400';
 		case 'social':
-			return 'bg-purple-600/20 text-purple-400';
+			return 'bg-secondary/20 text-purple-400';
 		default:
-			return 'bg-gray-600/20 text-gray-400';
+			return 'bg-muted-foreground/20 text-gray-400';
 	}
 }
 
@@ -37,6 +37,7 @@ export default class ActivityScreen extends Screen {
 	constructor(app) {
 		super(app, 'Activity');
 		this.activeTab = 0;
+		this.loaded = false;
 		this.notifications = [];
 		this.messages = [];
 	}
@@ -51,15 +52,15 @@ export default class ActivityScreen extends Screen {
 		}
 
 		this.reloadCount = 0;
-		this.header.append([
+		this.header.prepend(D('div', [
 			D('h1', 'Activity', 'text-2xl bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent'),
 			D('p', 'Stay updated with your transactions and messages', 'text-gray-400 text-sm mt-1')
-		]);
+		], 'flex flex-col gap-1'));
 
 		this.tabsList = D('div', [
-			D('button', [SVG.bell('w-4 h-4 mr-2'), 'Notification'], 'dark:data-[state=active]:text-foreground relative focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-background dark:text-muted-foreground inline-flex h-[calc(100%-1px)] items-center justify-center gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4 flex-1 data-[state=active]:bg-violet-600', { id: `radix-:rc:-trigger-notification`, type: 'button', role: 'tab', 'aria-selected': false, 'aria-controls': 'radix-:rc:-content-pos', 'data-state': 'inactive', 'data-slot': 'tabs-trigger', tabindex: '-1', 'data-panel': 'notifications', 'data-orientation': 'horizontal', 'data-radix-collection-item': '', key: 0 }),
-			D('button', [SVG.activity('w-4 h-4 mr-2'), 'Messages'], 'dark:data-[state=active]:text-foreground relative focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-background dark:text-muted-foreground inline-flex h-[calc(100%-1px)] items-center justify-center gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4 flex-1 data-[state=active]:bg-violet-600', { id: `radix-:rc:-trigger-messages`, type: 'button', role: 'tab', 'aria-selected': false, 'aria-controls': 'radix-:rc:-content-pos', 'data-state': 'inactive', 'data-slot': 'tabs-trigger', tabindex: '-1', 'data-panel': 'messages', 'data-orientation': 'horizontal', 'data-radix-collection-item': '', key: 1 })
-		], 'text-muted-foreground h-9 items-center justify-center rounded-xl flex gap-2 flex-shrink-0 w-full bg-black/40 border border-violet-500/20 p-1', { role: 'tablist', 'aria-orientation': 'horizontal', 'data-slot': 'tabs-list', tabindex: '0', 'data-orientation': 'horizontal' }, 'outline: false');
+			D('button', [SVG.bell('w-4 h-4 mr-2'), 'Notification'], 'dark:data-[state=active]:text-foreground relative focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-background dark:text-muted-foreground inline-flex h-[calc(100%-1px)] items-center justify-center gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4 flex-1 data-[state=active]:bg-primary', { id: `radix-:rc:-trigger-notification`, type: 'button', role: 'tab', 'aria-selected': false, 'aria-controls': 'radix-:rc:-content-pos', 'data-state': 'inactive', 'data-slot': 'tabs-trigger', tabindex: '-1', 'data-panel': 'notifications', 'data-orientation': 'horizontal', 'data-radix-collection-item': '', key: 0 }),
+			D('button', [SVG.activity('w-4 h-4 mr-2'), 'Messages'], 'dark:data-[state=active]:text-foreground relative focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-background dark:text-muted-foreground inline-flex h-[calc(100%-1px)] items-center justify-center gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4 flex-1 data-[state=active]:bg-primary', { id: `radix-:rc:-trigger-messages`, type: 'button', role: 'tab', 'aria-selected': false, 'aria-controls': 'radix-:rc:-content-pos', 'data-state': 'inactive', 'data-slot': 'tabs-trigger', tabindex: '-1', 'data-panel': 'messages', 'data-orientation': 'horizontal', 'data-radix-collection-item': '', key: 1 })
+		], 'text-muted-foreground h-9 items-center justify-center rounded-xl flex gap-2 flex-shrink-0 w-full bg-black/40 border border-border/20 p-1', { role: 'tablist', 'aria-orientation': 'horizontal', 'data-slot': 'tabs-list', tabindex: '0', 'data-orientation': 'horizontal' }, 'outline: false');
 
 		this.notificationsSkeleton = D('div', Array.from({ length: 5 }).map(() =>
 			D('div', [
@@ -69,7 +70,7 @@ export default class ActivityScreen extends Screen {
 					D('div', D('div', null, 'w-48 h-3 bg-gray-800 rounded'), ''),
 					D('div', D('div', null, 'w-20 h-3 bg-gray-800 rounded'), '')
 				], 'flex-1')
-			], 'flex items-start gap-3 p-4 bg-zinc-900 rounded-xl')
+			], 'flex items-start gap-3 p-4 bg-background rounded-xl')
 		), 'space-y-3 animate-pulse');
 
 		this.messagesSkeleton = D('div', [
@@ -96,7 +97,7 @@ export default class ActivityScreen extends Screen {
 		this.failed = this.createEmptyState('Failed to load activity', 'Hmm.. that\'s not supposed to happen. Have another go?', 'activity', Button([SVG.reload('size-4'), 'Try again']).click(() => this.reload()));
 
 		this.notificationTab = D('div', this.notificationsSkeleton, 'flex-1 outline-none overflow-y-auto space-y-3', { 'data-state': 'inactive', 'data-orientation': 'horizontal', role: 'tabpanel', 'aria-labelledby': 'radix-:rf:-trigger-notifications', id: 'radix-:rf:-content-notifications', tabindex: 0, 'data-slot': 'tabs-content', 'data-panel': 'notifications', hidden: '' });
-		this.messageSearchInput = D('input', null, 'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 flex h-9 w-full min-w-0 border px-3 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive pl-10 bg-zinc-900 border-violet-500/20 focus:border-violet-500/50 text-white rounded-xl', { placeholder: 'Search messages...', 'data-slot': 'input' });
+		this.messageSearchInput = D('input', null, 'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input flex h-9 w-full min-w-0 border px-3 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive pl-10 bg-background border-border/20 focus:border-border/50 text-white rounded-xl', { placeholder: 'Search messages...', 'data-slot': 'input' });
 		this.messageTab = D('div', this.messagesSkeleton, 'flex-1 outline-none overflow-y-auto space-y-3', { 'data-state': 'inactive', 'data-orientation': 'horizontal', role: 'tabpanel', 'aria-labelledby': 'radix-:rf:-trigger-messages', id: 'radix-:rf:-content-messages', tabindex: 0, 'data-slot': 'tabs-content', 'data-panel': 'messages', hidden: '' });
 
 		this.tabContent = D('div', [this.notificationTab, this.messageTab], 'flex flex-col flex-grow gap-2 w-full py-5', { dir: 'ltr', 'data-orientation': 'horizontal', 'data-slot': 'tab' });
@@ -118,7 +119,8 @@ export default class ActivityScreen extends Screen {
 
 	async reload(force = false) {
 		if (!this.opened) return;
-		if (!force && this.notifications.length !== 0)
+		if ((!force && this.notifications.length !== 0) || 
+			(!force && this.activeTab && this.loaded))
 			{ this.buildContent();return; }
 		if (force) this.reloadCount = 0;
 		if (this.reloadCount >= 10) {
@@ -146,6 +148,7 @@ export default class ActivityScreen extends Screen {
 			});
 			this.notifications = res.notifications;
 			this.messages = await loadConversations();
+			this.loaded = true;
 		} catch (err) {
 			Notice(await handleError(err), 'error');
 			if (err.status == 500) {
@@ -170,18 +173,20 @@ export default class ActivityScreen extends Screen {
 		const messageSearchContainer = D('div', [SVG.search('absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500'), this.messageSearchInput], 'relative mb-4');
 		const messageBottom = D('div', [
 			D('div', [
-				D('div', SVG.shield('w-5 h-5 text-violet-400'), 'w-10 h-10 bg-violet-600/20 rounded-full flex items-center justify-center'),
+				D('div', SVG.shield('w-5 h-5 text-violet-400'), 'w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center'),
 				D('div', [
 					D('h4', 'Secure In-Wallet Chat', 'text-white text-sm mb-1'),
 					D('p', 'All messages are encrypted end-to-end', 'text-xs text-gray-400')
 				])
 			], 'flex items-center gap-3')
-		], 'mt-6 p-4 bg-gradient-to-r from-violet-600/10 to-purple-600/10 rounded-xl border border-violet-500/20');
+		], 'mt-6 p-4 bg-gradient-to-r from-violet-600/10 to-purple-600/10 rounded-xl border border-border/20');
 
 		this.messageTab.append(messageSearchContainer).append(this.messages.length ? this.messages.map((m, i) => this.messageBuilder(m ,i)) : this.empty[1]).append(messageBottom);
 
 		this.tabsList.find('button:first-child').append(this.notifications.filter(n => !n.read).length > 0 && D('span', this.notifications.filter(n => !n.read).length, 'absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center'));
 		this.tabsList.find('button:last-child').append(this.messages.reduce((sum, m) => sum + m.unread, 0) > 0 && D('span', this.messages.reduce((sum, m) => sum + m.unread, 0), 'absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center'));
+
+		this.messageSearchInput.input(() => {});
 	}
 
 	notificationBuilder(notification, index) {
@@ -198,10 +203,10 @@ export default class ActivityScreen extends Screen {
 						D('h4', notification.title, 'text-white text-sm'),
 						D('span', notification.time, 'text-xs text-gray-500 whitespace-nowrap ml-2')
 					], 'flex items-start justify-between mb-1'),
-					D('p', notification.message, 'text-sm text-gray-400'), (!notification.read && D('div', D('div', 'New', 'bg-violet-600/20 text-violet-400 pl-2 border-violet-600/30 text-xs'), 'mt-2'))
+					D('p', notification.message, 'text-sm text-gray-400'), (!notification.read && D('div', D('div', 'New', 'bg-primary/20 text-violet-400 pl-2 border-violet-600/30 text-xs'), 'mt-2'))
 				], 'flex-1')
 			], 'flex gap-3')
-		], `p-4 bg-zinc-900 rounded-xl border transition-colors ${notification.read ? 'border-violet-500/20' : 'border-violet-500/50 bg-gradient-to-r from-violet-900/10 to-transparent'} animate-slideRight delay-[${index * 0.05}s]`, { 'data-notification': notification.id })
+		], `p-4 bg-background rounded-xl border transition-colors ${notification.read ? 'border-border/20' : 'border-border/50 bg-gradient-to-r from-violet-900/10 to-transparent'} animate-slideRight delay-[${index * 0.05}s]`, { 'data-notification': notification.id })
 	}
 
 	messageBuilder(message, index) {
@@ -219,12 +224,12 @@ export default class ActivityScreen extends Screen {
 							D('p', `@${user.username}`, 'text-xs text-gray-500')
 						]),
 						D('div', [
-							D('span', message.lastMessageAt, 'text-xs text-gray-500 whitespace-nowrap'), (message.unread > 0 && D('div', message.unread, 'w-5 h-5 bg-violet-600 rounded-full flex items-center justify-center text-xs'))
+							D('span', message.lastMessageAt, 'text-xs text-gray-500 whitespace-nowrap'), (message.unread > 0 && D('div', message.unread, 'w-5 h-5 bg-primary rounded-full flex items-center justify-center text-xs'))
 						], 'flex flex-col items-end gap-1')
 					], 'flex items-center justify-between mb-1'),
 					D('p', message.lastMessagePreview, 'text-sm text-gray-400 truncate')
 				], 'flex-1 min-w-0')
 			], 'flex gap-3')
-		], `p-4 bg-zinc-900 rounded-xl border hover:border-violet-500/50 transition-colors cursor-pointer ${message.unread > 0 ? 'border-violet-500/50 bg-gradient-to-r from-violet-900/10 to-transparent' : 'border-violet-500/20'} animate-slideRight delay-[${index * 0.05}s]`, { 'data-message': message.conversationId }).click(() => this.app.navigateTo(`/chat/${message.conversationId}`));
+		], `p-4 bg-background rounded-xl border hover:border-border/50 transition-colors cursor-pointer ${message.unread > 0 ? 'border-border/50 bg-gradient-to-r from-violet-900/10 to-transparent' : 'border-border/20'} animate-slideRight delay-[${index * 0.05}s]`, { 'data-message': message.conversationId }).click(() => this.app.navigateTo(`/chat/${message.conversationId}`));
 	}
 }

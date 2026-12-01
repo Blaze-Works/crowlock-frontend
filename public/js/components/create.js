@@ -3,7 +3,7 @@ import Select from './ui/Select.js';
 import { D, SVG, Button, Input, Notice, fetchWithTimeout, handleError, uploadFile } from '../utils.js';
 import parser from '../impl/snarkdown.js';
 
-const inputClass = 'h-10 w-full rounded-lg border border-violet-500/20 bg-black/40 px-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-violet-500/60';
+const inputClass = 'h-10 w-full rounded-lg border border-border/20 bg-black/40 px-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-border/60';
 const labelClass = 'mb-1.5 flex items-center gap-1.5 text-xs font-medium text-gray-300';
 const panelClass = 'space-y-4';
 const categories = ['Electronics', 'Fashion', 'Accessories', 'Home & Living', 'Collectibles', 'Other'];
@@ -86,29 +86,29 @@ export default class CreateProductModal {
 		this.productDetailsCount = D('span', '0 / 2000 characters', 'text-[10px] text-purple-400');
 
 		this.stepNames = ['Identification', 'Photos', 'Inventory', 'Pricing & shipping'];
-		this.stepBar = D('div', this.stepNames.map((name, index) => D('button', [D('span', String(index + 1), 'grid h-6 w-6 place-items-center rounded-full border border-current text-[10px]'), D('span', name, 'hidden text-[10px] sm:inline')], 'flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-1.5 py-2 text-gray-500 transition-colors', { type: 'button' }).click(() => { if (index <= this.maxAvailableStep()) this.showStep(index); })), 'flex gap-1 rounded-xl border border-violet-500/20 bg-black/30 p-1');
+		this.stepBar = D('div', this.stepNames.map((name, index) => D('button', [D('span', String(index + 1), 'grid h-6 w-6 place-items-center rounded-full border border-current text-[10px]'), D('span', name, '!hidden text-[10px] sm:inline')], 'flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-1.5 py-2 text-gray-500 transition-colors', { type: 'button' }).click(() => { if (index <= this.maxAvailableStep()) this.showStep(index); })), 'flex gap-1 rounded-xl border border-border/20 bg-black/30 p-1');
 		this.stepPanels = [this.buildIdentification(), this.buildMedia(), this.buildInventory(), this.buildLogistics()];
-		this.previewImage = D('img', null, 'hidden aspect-square w-full object-cover', { alt: 'Product preview' });
-		this.previewPlaceholder = D('div', [SVG.product('h-9 w-9 text-gray-600'), D('span', 'Your cover photo', 'text-xs text-gray-500')], 'flex aspect-square w-full flex-col items-center justify-center gap-2 bg-zinc-800');
+		this.previewImage = D('img', null, '!hidden aspect-square w-full object-cover', { alt: 'Product preview' });
+		this.previewPlaceholder = D('div', [SVG.product('h-9 w-9 text-gray-600'), D('span', 'Your cover photo', 'text-xs text-gray-500')], 'flex aspect-square w-full flex-col items-center justify-center gap-2 bg-card');
 		this.previewTitle = D('h3', 'Your product title', 'mt-3 line-clamp-2 text-sm font-semibold text-white');
 		this.previewMeta = D('p', 'Brand - Category', 'mt-1 truncate text-[11px] text-gray-400');
 		this.previewPrice = D('p', '$0.00', 'mt-2 text-sm font-semibold text-purple-300');
 		this.previewDescription = D('p', 'Your description will appear here.', 'mt-2 line-clamp-3 text-[11px] leading-relaxed text-gray-400');
-		this.preview = D('aside', [D('div', [D('div', [SVG.eye('h-4 w-4 text-purple-300'), D('span', 'Buyer preview', 'text-xs font-semibold text-gray-200')], 'flex items-center gap-2'), D('span', 'LIVE', 'rounded-full bg-purple-400/10 px-2 py-0.5 text-[9px] font-bold text-purple-300')], 'flex items-center justify-between px-3 py-2'), D('div', [this.previewPlaceholder, this.previewImage, D('div', [this.previewTitle, this.previewMeta, this.previewPrice, this.previewDescription], 'p-3')], 'overflow-hidden rounded-xl border border-violet-500/20 bg-zinc-950')], 'space-y-2');
+		this.preview = D('aside', [D('div', [D('div', [SVG.eye('h-4 w-4 text-purple-300'), D('span', 'Buyer preview', 'text-xs font-semibold text-gray-200')], 'flex items-center gap-2'), D('span', 'LIVE', 'rounded-full bg-accent-foreground/10 px-2 py-0.5 text-[9px] font-bold text-purple-300')], 'flex items-center justify-between px-3 py-2'), D('div', [this.previewPlaceholder, this.previewImage, D('div', [this.previewTitle, this.previewMeta, this.previewPrice, this.previewDescription], 'p-3')], 'overflow-!hidden rounded-xl border border-border/20 bg-zinc-950')], 'space-y-2');
 		this.progress = D('div', null, 'h-1 rounded-full bg-violet-500 transition-all');
 		this.stepTitle = D('h3', null, 'text-sm font-semibold text-white');
 		this.stepDescription = D('p', null, 'text-[11px] text-gray-400');
-		this.error = D('p', null, 'hidden rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200');
+		this.error = D('p', null, '!hidden rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200');
 		this.backBtn = Button([SVG.chevronLeft('h-4 w-4'), 'Back'], 'zinc').addClass('border-gray-600/40').click(() => this.showStep(this.step - 1));
 		this.nextBtn = Button(['Continue', SVG.chevronRight('h-4 w-4')]).click(() => this.continue());
 		this.submitBtn = Button([SVG.check('h-4 w-4'), 'Publish listing']).click(() => this.submit());
 		this.content.append(
 			this.stepBar,
 			D('div', [this.stepTitle, this.stepDescription], 'space-y-1'),
-			D('div', [this.progress], 'h-1 overflow-hidden rounded-full bg-zinc-800'),
+			D('div', [this.progress], 'h-1 overflow-!hidden rounded-full bg-card'),
 			D('div', [D('div', this.stepPanels, 'min-w-0'), this.preview], 'grid min-w-0 gap-5 md:grid-cols-[minmax(0,1fr)_220px]'),
 			this.error,
-			D('div', [this.backBtn, D('div', null, 'flex-1'), this.nextBtn, this.submitBtn], 'flex items-center gap-2 border-t border-violet-500/15 pt-4')
+			D('div', [this.backBtn, D('div', null, 'flex-1'), this.nextBtn, this.submitBtn], 'flex items-center gap-2 border-t border-border/15 pt-4')
 		);
 		this.buildVariants();
 		this.showStep(0);
@@ -122,13 +122,13 @@ export default class CreateProductModal {
 			makeField('Category', this.categorySelect.elt),
 			makeField('Description', this.descriptionInput, D('span', [this.descriptionCount, D('span', 'Markdown supported', 'ml-2 text-[10px] text-gray-500')], 'flex items-center justify-between')),
 			makeField('Product details', this.productDetailsInput, D('span', [this.productDetailsCount, D('span', 'Markdown supported', 'ml-2 text-[10px] text-gray-500')], 'flex items-center justify-between'))
-		], `hidden ${panelClass}`);
+		], `!hidden ${panelClass}`);
 		return this.corePanel;
 	}
 
 	buildMedia() {
-		this.fileInput = D('input', null, 'hidden', { type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true }).on('change', () => { this.addFiles(this.fileInput[0].files); this.fileInput.val(''); });
-		this.dropzone = D('button', [SVG.upload('h-7 w-7 text-purple-300'), D('span', 'Drop photos here or browse', 'text-sm font-medium text-gray-200'), D('span', 'JPEG, PNG or WebP · up to 10 MB each · minimum 1000 × 1000 px', 'text-center text-[10px] text-gray-500'), D('div', [D('span', null, 'absolute inset-3 border border-dashed border-purple-200/80'), D('span', '1:1', 'absolute bottom-5 right-5 rounded bg-black/70 px-1.5 py-0.5 text-[9px] text-white')], 'relative mt-1 aspect-square w-28 overflow-hidden rounded-lg border border-purple-300/40 bg-zinc-800/70')], 'flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-violet-400/40 bg-zinc-900/50 px-4 py-6 text-center transition hover:border-purple-300/60', { type: 'button' }).click(() => this.fileInput[0].click());
+		this.fileInput = D('input', null, '!hidden', { type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true }).on('change', () => { this.addFiles(this.fileInput[0].files); this.fileInput.val(''); });
+		this.dropzone = D('button', [SVG.upload('h-7 w-7 text-purple-300'), D('span', 'Drop photos here or browse', 'text-sm font-medium text-gray-200'), D('span', 'JPEG, PNG or WebP · up to 10 MB each · minimum 1000 × 1000 px', 'text-center text-[10px] text-gray-500'), D('div', [D('span', null, 'absolute inset-3 border border-dashed border-purple-200/80'), D('span', '1:1', 'absolute bottom-5 right-5 rounded bg-black/70 px-1.5 py-0.5 text-[9px] text-white')], 'relative mt-1 aspect-square w-28 overflow-!hidden rounded-lg border border-purple-300/40 bg-card/70')], 'flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-violet-400/40 bg-background/50 px-4 py-6 text-center transition hover:border-purple-300/60', { type: 'button' }).click(() => this.fileInput[0].click());
 
 		this.dropzone.dragover(event => { event.preventDefault(); this.dropzone.addClass('border-purple-300'); });
 		this.dropzone.dragleave(() => this.dropzone.removeClass('border-purple-300'));
@@ -137,7 +137,7 @@ export default class CreateProductModal {
 		this.aspectOne = Button('1:1', 'zinc').addClass('border-purple-300/60 text-purple-200').click(() => this.setAspect(1));
 		this.aspectFourThree = Button('4:3', 'zinc').click(() => this.setAspect(4 / 3));
 		this.photoGrid = D('div', null, 'grid grid-cols-2 gap-2 sm:grid-cols-3');
-		return D('section', [this.fileInput, this.dropzone, D('div', [D('span', 'Crop preview', 'text-[11px] text-gray-400'), D('div', [this.aspectOne, this.aspectFourThree], 'flex gap-1')], 'flex items-center justify-between'), this.photoGrid], `hidden ${panelClass}`);
+		return D('section', [this.fileInput, this.dropzone, D('div', [D('span', 'Crop preview', 'text-[11px] text-gray-400'), D('div', [this.aspectOne, this.aspectFourThree], 'flex gap-1')], 'flex items-center justify-between'), this.photoGrid], `!hidden ${panelClass}`);
 	}
 
 	buildInventory() {
@@ -150,7 +150,7 @@ export default class CreateProductModal {
 		this.bulkWeight = makeInput({ type: 'number', min: '0', step: '0.01', placeholder: 'Weight kg' });
 		this.bulkApply = Button('Apply to selected', 'zinc').addClass('h-9 border-gray-600/40 px-2 text-[11px]').click(() => this.applyBulk());
 		this.variantRows = D('div', null, 'min-w-[560px] divide-y divide-white/5');
-		this.variantTable = D('div', this.variantRows, 'overflow-x-auto rounded-lg border border-violet-500/20');
+		this.variantTable = D('div', this.variantRows, 'overflow-x-auto rounded-lg border border-border/20');
 		
 		return D('section', [
 			D('p', 'Add optional attributes to generate a SKU matrix. Leave both empty for a single stock item.', 'text-[11px] leading-relaxed text-gray-500'),
@@ -158,7 +158,7 @@ export default class CreateProductModal {
 			makeField('Sizes', this.sizeInput), this.sizeTags,
 			D('div', [D('span', 'Bulk edit selected', 'mr-auto text-[11px] font-medium text-gray-300'), this.bulkPrice, this.bulkStock, this.bulkWeight, this.bulkApply], 'flex flex-wrap items-center gap-2'),
 			this.variantTable
-		], `hidden ${panelClass}`);
+		], `!hidden ${panelClass}`);
 	}
 
 	buildLogistics() {
@@ -180,8 +180,8 @@ export default class CreateProductModal {
 			D('div', [makeField('Shipping weight (kg)', this.weightInput), makeField('Stock count', this.stockInput)], 'grid grid-cols-2 gap-3'),
 			D('div', [D('span', 'Package dimensions (cm)', labelClass), D('div', this.dimensions, 'grid grid-cols-3 gap-2')]),
 			D('div', [makeField(['Seller SKU ', help('A seller-defined code used to identify and track this product.')], this.skuInput), makeField(['GTIN / UPC ', help('Barcode number used to identify this product globally.')], this.gtinInput), makeField(['HS Tariff Code ', help('Customs classification code used for international shipping.')], this.tariffInput)], 'grid grid-cols-2 gap-3'),
-			D('p', 'Final check: confirm your photos, quantity, and price before publishing.', 'rounded-lg bg-purple-400/5 px-3 py-2 text-[11px] text-gray-400')
-		], `hidden ${panelClass}`);
+			D('p', 'Final check: confirm your photos, quantity, and price before publishing.', 'rounded-lg bg-accent-foreground/5 px-3 py-2 text-[11px] text-gray-400')
+		], `!hidden ${panelClass}`);
 	}
 
 	updateCounter(input, counter, max) {
@@ -200,11 +200,11 @@ export default class CreateProductModal {
 		const price = Number(this.saleInput.val()) > 0 ? this.saleInput.val() : this.priceInput.val();
 		this.previewPrice.text(`₦${Number(price || 0).toFixed(2)}`);
 		if (this.images.length) {
-			this.previewImage.attr({ src: this.images[0].src }).removeClass('hidden');
-			this.previewPlaceholder.addClass('hidden');
+			this.previewImage.attr({ src: this.images[0].src }).removeClass('!hidden');
+			this.previewPlaceholder.addClass('!hidden');
 		} else {
-			this.previewImage.addClass('hidden');
-			this.previewPlaceholder.removeClass('hidden');
+			this.previewImage.addClass('!hidden');
+			this.previewPlaceholder.removeClass('!hidden');
 		}
 	}
 
@@ -214,7 +214,7 @@ export default class CreateProductModal {
 
 	showStep(step) {
 		this.step = Math.max(0, Math.min(step, this.maxAvailableStep()));
-		this.stepPanels.forEach((panel, index) => index === this.step ? panel.removeClass('hidden') : panel.addClass('hidden'));
+		this.stepPanels.forEach((panel, index) => index === this.step ? panel.removeClass('!hidden') : panel.addClass('!hidden'));
 		this.stepTitle.text(`Step ${this.step + 1} · ${this.stepNames[this.step]}`);
 		this.stepDescription.text(['Name and describe the item buyers will receive.', 'Add clear photos. The first image is shown as the cover.', 'Build color and size options with stock and seller SKUs.', 'Set pricing and package details before publishing.'][this.step]);
 		this.progress.css(`width: ${((this.step + 1) / this.stepPanels.length) * 100}%`);
@@ -224,9 +224,9 @@ export default class CreateProductModal {
 			button.classList.toggle('bg-purple-300/10', index === this.step);
 		});
 		this.backBtn.toggleClass('invisible', this.step === 0);
-		this.nextBtn.toggleClass('hidden', this.step === this.maxAvailableStep());
-		this.submitBtn.toggleClass('hidden', this.step !== this.maxAvailableStep());
-		this.error.addClass('hidden');
+		this.nextBtn.toggleClass('!hidden', this.step === this.maxAvailableStep());
+		this.submitBtn.toggleClass('!hidden', this.step !== this.maxAvailableStep());
+		this.error.addClass('!hidden');
 	}
 
 	continue() {
@@ -236,7 +236,7 @@ export default class CreateProductModal {
 	}
 
 	showError(message) {
-		this.error.removeClass('hidden').text(message);
+		this.error.removeClass('!hidden').text(message);
 	}
 
 	async addFiles(files) {
@@ -281,9 +281,9 @@ export default class CreateProductModal {
 	renderPhotos() {
 		this.photoGrid.removeChildren().append(this.images.map((image, index) => {
 			const thumb = D('div', [
-				D('div', [D('img', null, 'h-full w-full object-cover', { src: image.src, alt: image.name, draggable: false, style: `transform: rotate(${image.rotation}deg)` }), D('div', index === 0 ? 'MAIN COVER PHOTO' : `PHOTO ${index + 1}`, 'absolute left-1 top-1 rounded bg-black/80 px-1.5 py-1 text-[8px] font-bold text-white')], 'relative overflow-hidden rounded-t-lg bg-zinc-800', { 'data-crop-frame': '' }, `aspect-ratio: ${this.aspect}`),
+				D('div', [D('img', null, 'h-full w-full object-cover', { src: image.src, alt: image.name, draggable: false, style: `transform: rotate(${image.rotation}deg)` }), D('div', index === 0 ? 'MAIN COVER PHOTO' : `PHOTO ${index + 1}`, 'absolute left-1 top-1 rounded bg-black/80 px-1.5 py-1 text-[8px] font-bold text-white')], 'relative overflow-!hidden rounded-t-lg bg-card', { 'data-crop-frame': '' }, `aspect-ratio: ${this.aspect}`),
 				D('div', [D('span', image.name, 'min-w-0 flex-1 truncate text-[9px] text-gray-400'), D('button', SVG.reload('h-3.5 w-3.5'), 'rounded p-1 text-gray-300 hover:bg-white/10 [&_svg]:rotate-90', { type: 'button', title: 'Rotate image 90 degrees' }).click(() => this.rotateImage(index)), D('button', SVG.delete('h-3.5 w-3.5'), 'rounded p-1 text-gray-400 hover:text-red-300', { type: 'button', title: 'Remove image' }).click(() => this.removeImage(index))], 'flex items-center gap-1 p-1.5')
-			], 'overflow-hidden rounded-lg border border-violet-500/20 bg-zinc-950', { draggable: true, 'data-image-index': index });
+			], 'overflow-!hidden rounded-lg border border-border/20 bg-zinc-950', { draggable: true, 'data-image-index': index });
 
 			thumb.dragstart(event => { event.dataTransfer.setData('text/plain', String(index)); event.dataTransfer.effectAllowed = 'move'; });
 			thumb.dragover(event => event.preventDefault());
@@ -325,7 +325,7 @@ export default class CreateProductModal {
 		this.variants = combinations.map(({ color, size }) => previous.get(`${color}|${size}`) || { color, size, sku: '', stock: Number(this.stockInput?.val()) || 1, price: '', weight: 0 });
 		this.selectedVariants.clear();
 		this.variantRows.removeChildren().append([
-			D('div', ['','Option','SKU','Stock','Price (USD)','Weight kg'].map(text => D('span', text, 'px-2 py-2 text-[9px] font-semibold uppercase text-gray-500')), 'grid grid-cols-[32px_1fr_1fr_60px_75px_75px] bg-zinc-900'),
+			D('div', ['','Option','SKU','Stock','Price (USD)','Weight kg'].map(text => D('span', text, 'px-2 py-2 text-[9px] font-semibold uppercase text-gray-500')), 'grid grid-cols-[32px_1fr_1fr_60px_75px_75px] bg-background'),
 			...this.variants.map((variant, index) => D('div', [
 				D('input', null, 'accent-purple-300', { type: 'checkbox', 'data-variant-check': index }).on('change', event => { event.target.checked ? this.selectedVariants.add(index) : this.selectedVariants.delete(index); }),
 				D('span', [variant.color, variant.size].filter(value => value !== 'Default' && value !== 'Standard' && value !== 'One size').join(' / ') || 'Standard item', 'truncate px-2 text-[10px] text-gray-300'),
@@ -355,7 +355,7 @@ export default class CreateProductModal {
 		if (!Number.isFinite(price) || price <= 0) { this.showStep(3); return this.showError('Enter a base price greater than zero.'); }
 		if (salePrice !== null && salePrice >= price) { this.showStep(3); return this.showError('Sale price must be lower than the base price.'); }
 		this.submitBtn.addClass('pointer-events-none opacity-60').text('Preparing listing...');
-		this.error.addClass('hidden');
+		this.error.addClass('!hidden');
 		try {
 			const imageKeys = [];
 			for (const image of this.images) {

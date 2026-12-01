@@ -1,1 +1,3 @@
-user-agent: *
+# Everything a visitor sees is open the search engines. There's no API here
+User-agent: *
+Allow: /

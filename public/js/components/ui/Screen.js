@@ -7,17 +7,20 @@ export default class Screen {
 		this.title = `${this.name} | Crowlock`;
 		this.size = 2;
 		this.opened = false;
+
+		this.headerRight = h('div', { class: 'flex items-center gap-2' });
 	}
 
 	init() {
 		this.opened = true;
 		this.href = window.location.href;
-		this.back = h('div', { class: 'w-10' }, h('a', { class: 'grid h-10 w-10 place-items-center rounded-full bg-zinc-900 text-gray-300' }, SVG.chevronLeft('h-5 w-5')));
-		this.container = h('div', { class: 'flex-1 pb-24 animate-slideUp' });
-		this.header = h('div', { class: 'sticky top-2 mb-4 pt-2 z-10 animate-slideDown before:fixed before:block before:top-0 before:left-0 before:right-0 data-[backdrop=inactive]:before:opacity-0 data-[backdrop=active]:before:opacity-1 before:transition-[opacity] before:duration-50 before:h-24 before:-z-10 before:bg-gradient-to-br before:from-violet-950/20 before:to-black/20 before:shadow-[0_4px_30px_rgba(0,0,0,.1)] before:border before:border-black/10 before:backdrop-blur-md', 'data-backdrop': 'inactive' });
+		this.back = h('div', { class: 'w-10' }, h('a', { class: 'grid h-10 w-10 place-items-center rounded-full bg-background text-muted' }, SVG.chevronLeft('size-5')));
+		this.container = h('div', { class: 'flex-1 px-4 pb-24 animate-slideUp' });
+		// this.headerRight = h('div', { class: 'flex flex-1 items-center gap-2' })
+		this.header = h('div', { class: 'sticky top-1 flex items-center justify-between p-4 mb-2 z-20 animate-slideDown header', 'data-backdrop': 'inactive' }, this.headerRight);
 
 		this.guiIcon = {
-			'feed': h('div', { class: 'relative w-[200px] h-[200px] mb-8' }, h('div', { class: 'absolute w-[140px] h-[100px] bg-violet-700/10 border border-violet-700/30 rounded-[12px] top-5 left-2.5 p-3 flex flex-col justify-between' },h('div', { class: 'w-10 h-10 bg-violet-700/20 rounded-full' }), h('div', { class: 'h-[4px] w-[80%] bg-violet-700/20 rounded-[2px]' }), h('div', { class: 'h-[3px] w-[60%] bg-violet-700/15 rounded-[2px]' })), h('div', { class: 'absolute w-[140px] h-[100px] bg-blue-600/10 border border-blue-600/30 rounded-[12px] bottom-5 right-2.5 p-3 flex flex-col justify-between' }, h('div', { class: 'w-10 h-10 bg-blue-600/20 rounded-full' }), h('div', { class: 'h-[4px] w-[80%] bg-blue-600/20 rounded-[2px]' }), h('div', { class: 'h-[3px] w-[60%] bg-blue-600/15 rounded-[2px]' }))),
+			'feed': h('div', { class: 'relative w-[200px] h-[200px] mb-8' }, h('div', { class: 'absolute w-[140px] h-[100px] bg-primary-soft/10 border border-primary-soft/30 rounded-[12px] top-5 left-2.5 p-3 flex flex-col justify-between' }, h('div', { class: 'w-10 h-10 bg-primary-soft/20 rounded-full' }), h('div', { class: 'h-[4px] w-[80%] bg-primary-soft/20 rounded-[2px]' }), h('div', { class: 'h-[3px] w-[60%] bg-primary-soft/15 rounded-[2px]' })), h('div', { class: 'absolute w-[140px] h-[100px] bg-blue-600/10 border border-blue-600/30 rounded-[12px] bottom-5 right-2.5 p-3 flex flex-col justify-between' }, h('div', { class: 'w-10 h-10 bg-blue-600/20 rounded-full' }), h('div', { class: 'h-[4px] w-[80%] bg-blue-600/20 rounded-[2px]' }), h('div', { class: 'h-[3px] w-[60%] bg-blue-600/15 rounded-[2px]' }))),
 			'market': h('div', { class: 'w-20 h-20 bg-[rgba(139, 92, 246, 0.1)] flex items-center justify-center mb-6' }, SVG.shoppingCart('size-full')),
 			'wallet': '',
 			'activity': '',

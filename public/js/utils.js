@@ -1,7 +1,7 @@
 import './equery.js';
 import './impl/purify.js';
 
-const svgAttr = { fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+const svgAttr = { xmlns: 'http://www.w3.org/2000/svg', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
 const log = EQuery.createLogger('Crowlock');
 const Storage = EQuery.Storage('crowlock', 2);
 const D = EQuery.elemt;
@@ -43,6 +43,9 @@ const SVG = {
 	chevronRight: cls => _svg(cls).path('m9 18 6-6-6-6', 'none').domElement,
 	circleQuestion: cls => _svg(cls).circle(12, 12, 10, 'none').path('M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3', 'none').path('M12 17h.01', 'none').domElement,
 	send: cls => _svg(cls).path('M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z', 'none').path('M6 12h16', 'none').domElement,
+	dollar: cls => _svg(cls).line(12, 12, 2, 22, 'currentColor').path('M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', 'none').domElement,
+	card: cls => _svg(cls).rect(2, 5, 20, 14, 'none', { rx: 2 }).line(2, 22, 10, 10, 'currentColor').domElement,
+	sparkle: cls => _svg(cls).path('M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z', 'none').domElement,
 	search: cls => _svg(cls).path('m21 21-4.34-4.34', 'none').circle(11, 11, 8, 'none').domElement,
 	slider: cls => _svg(cls).path('M10 5H3', 'none').path('M12 19H3', 'none').path('M14 3v4', 'none').path('M16 7v4', 'none').path('M21 12h-9', 'none').path('M21 19h-5', 'none').path('M21 5h-7', 'none').path('M8 10v4', 'none').path('M8 12v3', 'none').domElement,
 	list: cls => _svg(cls).path('M3 5h.01', 'none').path('M3 12h0.1', 'none').path('M3 19h0.1', 'none').path('M8 5h13', 'none').path('M8 12h13', 'none').path('M8 19h13', 'none').domElement,
@@ -64,6 +67,8 @@ const SVG = {
 	delete: cls => _svg(cls).setViewBox(0, 0, 20, 20).path('M8.75 1A2.75 2.75 0 0 0 6 3.75v.443c-.795.077-1.584.176-2.365.298a.75.75 0 1 0 .23 1.482l.149-.022.841 10.518A2.75 2.75 0 0 0 7.596 19h4.807a2.75 2.75 0 0 0 2.742-2.53l.841-10.52.149.023a.75.75 0 0 0 .23-1.482A41.03 41.03 0 0 0 14 4.193V3.75A2.75 2.75 0 0 0 11.25 1h-2.5ZM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4ZM8.58 7.72a.75.75 0 0 0-1.5.06l.3 7.5a.75.75 0 1 0 1.5-.06l-.3-7.5Zm4.34.06a.75.75 0 1 0-1.5-.06l-.3 7.5a.75.75 0 1 0 1.5.06l.3-7.5Z').domElement,
 	award: cls => _svg(cls).path('M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 15.5a5.5 5.5 0 1 1 5.5-5.5 5.51 5.51 0 0 1-5.5 5.5z', 'none').path('M8.21 21l1.79-4 1.79 4L18 18l-4-1.79L18 14l-4-1.79L12 8l-1.79 4L6 14l4 1.79L8.21 21z', 'none').domElement,
 	trendingUp: cls => _svg(cls).path('M3 17L9 11L13 15L21 7', 'none').path('M21 7h-6m0 0v6', 'none').domElement,
+	arrowDown: cls => _svg(cls).path('M12 5v14', 'none').path('m19 12-7 7-7-7', 'none').domElement,
+	arrowRight: cls => _svg(cls).path('M5 12h14', 'none').path('m12 5 7 7-7 7', 'none').domElement,
 	arrowDownLeft: cls =>_svg(cls).path('M17 7 7 17', 'none').path('M17 17H7V7', 'none').domElement,
 	arrowUpRight: cls => _svg(cls).path('M7 7h10v10', 'none').path('M7 17 17 7', 'none').domElement,
 	heart: cls => _svg(cls).path('M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5', 'none').domElement,
@@ -82,8 +87,10 @@ const SVG = {
 	github: cls => _svg(cls).path('M237.9 461.4C237.9 463.4 235.6 465 232.7 465C229.4 465.3 227.1 463.7 227.1 461.4C227.1 459.4 229.4 457.8 232.3 457.8C235.3 457.5 237.9 459.1 237.9 461.4zM206.8 456.9C206.1 458.9 208.1 461.2 211.1 461.8C213.7 462.8 216.7 461.8 217.3 459.8C217.9 457.8 216 455.5 213 454.6C210.4 453.9 207.5 454.9 206.8 456.9zM251 455.2C248.1 455.9 246.1 457.8 246.4 460.1C246.7 462.1 249.3 463.4 252.3 462.7C255.2 462 257.2 460.1 256.9 458.1C256.6 456.2 253.9 454.9 251 455.2zM316.8 72C178.1 72 72 177.3 72 316C72 426.9 141.8 521.8 241.5 555.2C254.3 557.5 258.8 549.6 258.8 543.1C258.8 536.9 258.5 502.7 258.5 481.7C258.5 481.7 188.5 496.7 173.8 451.9C173.8 451.9 162.4 422.8 146 415.3C146 415.3 123.1 399.6 147.6 399.9C147.6 399.9 172.5 401.9 186.2 425.7C208.1 464.3 244.8 453.2 259.1 446.6C261.4 430.6 267.9 419.5 275.1 412.9C219.2 406.7 162.8 398.6 162.8 302.4C162.8 274.9 170.4 261.1 186.4 243.5C183.8 237 175.3 210.2 189 175.6C209.9 169.1 258 202.6 258 202.6C278 197 299.5 194.1 320.8 194.1C342.1 194.1 363.6 197 383.6 202.6C383.6 202.6 431.7 169 452.6 175.6C466.3 210.3 457.8 237 455.2 243.5C471.2 261.2 481 275 481 302.4C481 398.9 422.1 406.6 366.2 412.9C375.4 420.8 383.2 435.8 383.2 459.3C383.2 493 382.9 534.7 382.9 542.9C382.9 549.4 387.5 557.3 400.2 555C500.2 521.8 568 426.9 568 316C568 177.3 455.5 72 316.8 72zM169.2 416.9C167.9 417.9 168.2 420.2 169.9 422.1C171.5 423.7 173.8 424.4 175.1 423.1C176.4 422.1 176.1 419.8 174.4 417.9C172.8 416.3 170.5 415.6 169.2 416.9zM158.4 408.8C157.7 410.1 158.7 411.7 160.7 412.7C162.3 413.7 164.3 413.4 165 412C165.7 410.7 164.7 409.1 162.7 408.1C160.7 407.5 159.1 407.8 158.4 408.8zM190.8 444.4C189.2 445.7 189.8 448.7 192.1 450.6C194.4 452.9 197.3 453.2 198.6 451.6C199.9 450.3 199.3 447.3 197.3 445.4C195.1 443.1 192.1 442.8 190.8 444.4zM179.4 429.7C177.8 430.7 177.8 433.3 179.4 435.6C181 437.9 183.7 438.9 185 437.9C186.6 436.6 186.6 434 185 431.7C183.6 429.4 181 428.4 179.4 429.7z', 'none').domElement
 };
 
-const Input = (attr = {}) => h('input', { 'data-slot': 'input', class: 'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 flex h-9 w-full min-w-0 border px-2 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive bg-zinc-900 border-violet-500/20 focus:border-violet-500/50 text-white rounded-xl', ...attr });
-const Button = (child, color = 'violet', attr = {}) => h('button', { 'data-slot': 'button', 'data-color': color, class: `inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3 border border-violet-500/20 data-[color=violet]:bg-gradient-to-r data-[color=violet]:from-violet-600 data-[color=violet]:to-purple-600 data-[color=zinc]:bg-zinc-800 hover:from-violet-700 hover:to-purple-700 text-white data-color:shadow-lg data-color:shadow-violet-500/30 rounded-xl`, ...attr }, child);
+// const Input = (attr = {}) => h('input', { 'data-slot': 'input', class: 'file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input flex h-9 w-full min-w-0 border px-2 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive bg-background border-border/20 focus:border-border/50 text-teritary rounded-xl', ...attr });
+const Input = (attr = {}) => h('input', { 'data-slot': 'input', class: 'dark:bg-input/90 flex h-9 w-full min-w-0 border-b px-4 py-1 text-base transition-[background-color,color,box-shadow] outline-none disabled:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus:bg-zinc-900 hover:bg-zinc-900/30 border-border/20 hover:border-border/40 focus:border-border/50 text-white focus:rounded-xl bg-transparent', ...attr });
+const Button = (child, color = 'violet', attr = {}) => h('button', { 'data-slot': 'button', 'data-color': color, class: `inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm transition-all disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive h-9 px-4 py-2 border border-border/20 text-teritary rounded-2xl btn`, ...attr }, child);
+
 const ImageWithFallback = (opt) => {
 	if (opt.src.split(':')[0] === 'blob') return h('img', { class: 'w-full h-full object-contain', ...opt })
 	const placeholder = h('div', { class: 'size-full aspect-square animate-pulse' }, SVG.imgPlaceholder('size-full'));
@@ -182,8 +189,8 @@ function truncate(n) {
 }
 
 async function Notice(content, type = 'info') {
-	const elt = h('div', { class: 'px-3 py-2 mx-auto max-w-[840px] border text-sm animate-slideDown shadow-[2_2_0_#000] text-white data-[notice-type=success]:bg-green-700/80 data-[notice-type=success]:border-green-700 data-[notice-type=error]:bg-red-700/80 data-[notice-type=error]:border-red-700 data-[notice-type=info]:bg-blue-700/80 data-[notice-type=info]:border-blue-700 data-[notice-type=warn]:bg-yellow-600/80 data-[notice-type=warn]:border-yellow-600 z-50', 'data-slot': 'notice', 'data-notice-type': type }, content);
-	const parent = EQuery('#container>div:nth-child(2)').removeClass('hidden').append(elt);
+	const elt = h('div', { class: 'px-3 py-2 mx-auto max-w-[840px] border text-sm animate-slideDown shadow-[2_2_0_#000] text-white data-[notice-type=success]:bg-success/80 data-[notice-type=success]:border-success data-[notice-type=error]:bg-destructive/80 data-[notice-type=error]:border-destructive data-[notice-type=info]:bg-info/80 data-[notice-type=info]:border-info data-[notice-type=warn]:bg-warning-foreground/80 data-[notice-type=warn]:border-warning-foreground z-50', 'data-slot': 'notice', 'data-notice-type': type }, content);
+	const parent = EQuery('#root>div:nth-child(2)').removeClass('hidden').append(elt);
 	await wait(4000);
 	elt.removeClass('animate-slideDown').addClass('animate-toUp');
 	await wait(400);
@@ -195,7 +202,7 @@ function Toast(content, type = 'info') {
 	EQuery('[data-slot=notice]').remove();
 	const close = h('button', { class: 'opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4', type: 'button' }, SVG.close('w-4 h-4'));
 	const elt = h('div', { class: 'flex items-center justify-between gap-2 px-3 py-2 mx-auto max-w-[840px] text-sm animate-slideDown shadow-[2_2_0_#000] text-white data-[toast-type=success]:bg-green-700 data-[toast-type=error]:bg-red-700 data-[toast-type=info]:bg-blue-700 data-[toast-type=warn]:bg-yellow-600 z-50', 'data-slot': 'toast', 'data-toast-type': type }, content, close);
-	const parent = EQuery('#container>div:nth-child(2)').removeClass('hidden').append(elt);
+	const parent = EQuery('#root>div:nth-child(2)').removeClass('hidden').append(elt);
 	close.click(async () => {
 	elt.removeClass('animate-slideDown').addClass('animate-toUp');
 	await wait(400);
@@ -233,7 +240,7 @@ function renderError(err) {
 		? stack.map(formatStackLine)
 		: err?.lineNumber ? [`at ${err.fileName}:${err.lineNumber}:${err.columnNumber}`].map(formatStackLine) : '';
 
-	return h('div', { class: 'w-full flex justify-center mt-3 py-2 bg-red-600/20 border border-red-600/30' },
+	return h('div', { class: 'w-full flex justify-center mt-3 py-2 bg-destructive-foreground/20 border border-destructive-foreground/30' },
 		h('div', { class: 'flex flex-col overflow-x-auto whitespace-pre-wrap' }, header, h('div', { class: 'mt-2 ml-20' }, formattedFrames))
 	);
 }
@@ -424,7 +431,7 @@ async function fetchWithTimeout(url, options = {}, timeout = 3e4, responseType =
 	const id = setTimeout(() => controller.abort('timedout'), timeout);
 
 	// const response = await fetch(`https://crowlock.onrender.com${url}`, {
-	const response = await fetch(`http://localhost:8080${url}`, {
+	const response = await fetch(`http://localhost:8888${url}`, {
 		...options,
 		signal: controller.signal
 	});

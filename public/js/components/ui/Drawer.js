@@ -4,16 +4,16 @@ export default class Drawer {
 	constructor(app, data) {
 		this.app = app;
 		this.data = data;
-		this.overlay = D('div', null, 'fixed inset-0 bg-black bg-opacity-50 z-30');
+		this.overlay = D('div', null, 'fixed inset-0 bg-black/50 z-30');
 		this.closeBtn = D('button', SVG.close('h-6 w-6'), 'absolute top-3 right-4');
 		this.header = D('div', D('div', [
-			D('div', null, 'w-10 h-1 bg-gray-400 z-20 mt-1 hover:bg-gray-200 rounded-3xl shadow-xl'), data.header && D('h2', data.header, 'font-semibold text-gray-300 text-lg'),
+			D('div', null, 'w-10 h-1 bg-muted z-20 mt-1 hover:bg-muted-foreground rounded-3xl shadow-xl'), data.header && D('h2', data.header, 'font-semibold text-gray-300 text-lg'),
 		], `flex flex-col items-center p-2 ${data.header !== undefined ? 'border-b ' : ''}border-gray-500`));
 		this.content = data.content instanceof EQuery ? data.content.addClass('flex-1 z-10 pb-12 overflow-y-auto') : D('div', data.content, 'flex-1 z-10 pb-12 overflow-y-auto')
 		this.drawer = D('div', [
 			this.header, this.closeBtn, this.content
-		], 'relative flex flex-col h-full bg-gradient-to-br from-zinc-900 to-zinc-950 overflow-hidden max-w-[480px] mx-auto mt-0 mb-0 shadow-xl')
-		this.elt = D('div', this.drawer, 'fixed bottom-0 data-[orientation=portrait]:inset-x-0 data-[orientation=portrait]:top-[30%] data-[orientation=landscape]:top-0 data-[orientation=landscape]:right-0 z-50 translate-y [&>div]:data-[orientation=landscape]:min-w-[400px] [&>div]:data-[orientation=portrait]:rounded-t-3xl [&_.h-1]:data-[orientation=landscape]:hidden data-[orientation=portrait]:animate-slideUp data-[orientation=landscape]:animate-slideLeft');
+		], 'relative flex flex-col h-full graident-teritary overflow-hidden max-w-[480px] mx-auto mt-0 mb-0 shadow-xl')
+		this.elt = D('div', this.drawer, 'fixed bottom-0 drawer z-50 translate-y');
 
 		this.closeBtn.click(() => history.back());
 		this.overlay.click(() => history.back());
