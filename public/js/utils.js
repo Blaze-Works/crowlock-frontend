@@ -430,8 +430,7 @@ async function fetchWithTimeout(url, options = {}, timeout = 3e4, responseType =
 	const controller = new AbortController();
 	const id = setTimeout(() => controller.abort('timedout'), timeout);
 
-	// const response = await fetch(`https://crowlock.onrender.com${url}`, {
-	const response = await fetch(`http://localhost:8888${url}`, {
+	const response = await fetch(`https://crowlock.onrender.com${url}`, {
 		...options,
 		signal: controller.signal
 	});

@@ -6,8 +6,8 @@
 	"theme_color":"#0b0608",
 	"display":"standalone",
 	"orientation":"any",
-	"start_url":"http://localhost:3000/",
-	"scope":"http://localhost:3000/",
+	"start_url":"/",
+	"scope":"/",
 	"icons":[
 		{"src":"/icons/icon8x8.png","sizes":"8x8","type":"image/png","purpose":"any"},
 		{"src":"/icons/icon32x32.png","sizes":"32x32","type":"image/png","purpose":"any"},
